@@ -145,6 +145,14 @@ window.CREDITS = [
   "source": "https://commons.wikimedia.org/wiki/File:Osaka_castle_tenshu.jpg"
  },
  {
+  "img": "sanjusangendo",
+  "label": "Sanjūsangen-dō, 1880s",
+  "author": "Kusakabe Kimbei",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Kusakabe_Kimbei_1364_Sanjiu.JPG"
+ },
+ {
   "img": "sensoji",
   "label": "Sensō-ji, Asakusa",
   "author": "Akonnchiroll",
@@ -159,6 +167,14 @@ window.CREDITS = [
   "license": "CC BY 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
   "source": "https://commons.wikimedia.org/wiki/File:Shibuya_Crossing,_Aerial.jpg"
+ },
+ {
+  "img": "tenryuji",
+  "label": "Tenryū-ji in snow",
+  "author": "663highland",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:250208_Tenryu-ji_Kyoto_Japan01s3.jpg"
  },
  {
   "img": "disneyland",

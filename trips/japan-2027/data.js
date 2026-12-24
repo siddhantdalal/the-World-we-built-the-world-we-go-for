@@ -302,48 +302,72 @@ window.TRIP = {
     {
       n: 4, date: "2027-01-12", label: "Tue, 12 Jan", city: "Tokyo → Kyoto", glyph: "京都", glyphNote: "kyōto",
       title: "Bullet train to the ancient capital", img: "shinkansen",
-      summary: "Sayonara Tokyo. At ~285 km/h past Mount Fuji, we trade neon for temples and arrive in Kyoto by mid-afternoon.",
+      summary: "Sayonara Tokyo. At ~285 km/h past Mount Fuji, we trade neon for temples and reach Kyoto by mid-afternoon, in time to walk Fushimi Inari's thousands of torii gates at dusk.",
       events: [
         { time: "10:00", type: "hotel", text: "Check out of APA Hotel Higashi Nihombashi Ekimae.", booked: true, ref: "tokyo" },
         { time: "11:00", type: "food", text: "Tokyo Station: pick up ekiben for the train (Ekibenya Matsuri)." },
         { time: "12:00–14:00", type: "train", text: "Shinkansen Tokyo Station → Kyoto Station (time slot 12:00–14:00) · ~2h 15m.", booked: true, ref: "shinkansen" },
         { time: "16:00", type: "hotel", text: "Check in at Kyoto Universal Hotel Karasuma · 2 nights · half board.", booked: true, ref: "kyoto" },
-        { time: "Evening", type: "walk", text: "Kyoto Station's sky-high Skyway & grand staircase, Kyoto Tower, or a first wander through Gion." }
+        { time: "16:30", type: "train", text: "Walk to Kyoto Station (~10 min), then JR Nara Line to Inari (2 stops, ~5 min). Take a local: rapid trains skip Inari. The shrine gate is right outside the station." },
+        { time: "16:50", type: "walk", text: "Fushimi Inari-taisha at dusk: the main shrine, then up through the Senbon Torii tunnels as the stone lanterns light up (sunset ~17:10)." },
+        { time: "17:15", type: "walk", text: "Climb on to the Yotsutsuji crossing (~40–50 min up) for Kyoto's lights spread out below. Turn back there: the trail above is unlit." },
+        { time: "19:00", type: "food", text: "Back to Kyoto Station for dinner, then the lit-up grand staircase and the free Skyway walk high above the concourse." }
       ],
-      ideas: ["kyotostation", "gion"],
+      ideas: ["fushimi", "kyotostation"],
       tips: [
+        "Fushimi Inari is open 24 h and free. At dusk it's calmer and magical; use a phone torch on the upper steps.",
+        "Shinkansen running late? Go straight from Kyoto Station and check in afterwards: the hotel holds bags.",
         "Seat E (right side) for the Fuji view.",
         "Ask the hotel which meal the half board covers, lunch or dinner, and at what time."
       ]
     },
     {
       n: 5, date: "2027-01-13", label: "Wed, 13 Jan", city: "Kyoto", glyph: "古都", glyphNote: "koto · ancient capital",
-      title: "Kyoto, a day at leisure", img: "fushimi",
-      summary: "Nothing booked: the whole day is ours. Two routes that flow well (pick one, or mix):",
+      title: "Bamboo, gold & lantern-lit Gion", img: "kinkakuji",
+      summary: "Nothing booked: the whole day is ours, starting at 09:00. Arashiyama's bamboo grove and a Zen garden in the soft morning light, the Golden Pavilion in the midday sun, then the old lanes of Higashiyama, sunset from Kiyomizu-dera and Gion by lantern light.",
       events: [
-        { time: "Route A", type: "walk", text: "East Kyoto: Fushimi Inari at 07:30 → Kiyomizu-dera → Sannenzaka & Ninenzaka lanes → Yasaka Pagoda → Gion at dusk → dinner in Pontochō." },
-        { time: "Route B", type: "walk", text: "West & North: Arashiyama bamboo grove at 08:00 → Tenryū-ji garden → Togetsukyō bridge → Kinkaku-ji (Golden Pavilion) → Nishiki Market." }
+        { time: "09:00", type: "train", text: "Leave the hotel and walk to Kyoto Station (~10 min). The Sagano Line platforms (31–33) are at the far west end, so allow 5 extra minutes." },
+        { time: "09:20", type: "train", text: "JR Sagano Line → Saga-Arashiyama (~12–16 min, ¥240, every 10–15 min), then a 10 min walk to the bamboo grove." },
+        { time: "09:45", type: "walk", text: "Arashiyama Bamboo Grove: walk the path up towards Ōkōchi Sansō and back (~30 min). Morning is the time: soft light through the stalks, before the big crowds of late morning. Free, open 24 h." },
+        { time: "10:20", type: "walk", text: "Tenryū-ji through its north gate, right on the bamboo path: Sōgen-chi, a 700-year-old pond garden that borrows the hills behind it (garden ¥500, opens 08:30)." },
+        { time: "11:15", type: "food", text: "Lunch at Shigetsu inside Tenryū-ji: shōjin ryōri, the monks' fully vegetarian Zen cuisine (Yuki set ¥3,800 each, book at least 2 days ahead; 11:00–14:00)." },
+        { time: "12:15", type: "walk", text: "Out through the main gate and down to the Togetsukyō Bridge over the Katsura River." },
+        { time: "12:40", type: "train", text: "Taxi to Kinkaku-ji (~25 min, ~¥3,500). By bus it's 45+ min with a change." },
+        { time: "13:10", type: "walk", text: "Kinkaku-ji, the Golden Pavilion: in the midday sun the gold leaf blazes over the Kyōko-chi mirror pond (¥500, 09:00–17:00; the one-way path takes ~40 min)." },
+        { time: "14:00", type: "train", text: "Taxi across town to Ninenzaka, Higashiyama (~35 min, ~¥4,000)." },
+        { time: "14:40", type: "walk", text: "Yasaka Pagoda → Ninenzaka → Sannenzaka: stone lanes of teahouses, matcha and pottery shops. Shop on the way up: most close around 17:00–18:00." },
+        { time: "16:00", type: "walk", text: "Kiyomizu-dera (¥500, closes ~18:00): the great wooden stage, the view back at it from Oku-no-in, the Otowa waterfall, then sunset over the city from the West Gate (~17:10)." },
+        { time: "17:30", type: "walk", text: "Back down the lanes to Yasaka-dori as the lanterns come on: the classic pagoda view at blue hour." },
+        { time: "18:00", type: "walk", text: "Nene-no-michi → Yasaka Shrine, hundreds of lanterns lit (open all night) → Hanamikoji and the Shirakawa canal in Gion." },
+        { time: "19:00", type: "food", text: "Dinner in Pontochō, the narrow lantern-lit alley along the Kamo River." },
+        { time: "20:30", type: "train", text: "Home by taxi (~15 min, ~¥1,800), or Hankyu Line 1 stop to Karasuma, then Karasuma Line Shijō → Kujō (3 stops)." }
       ],
-      ideas: ["fushimi", "kiyomizu", "yasaka", "gion", "bamboo", "kinkakuji", "nishiki"],
+      ideas: ["bamboo", "tenryuji", "kinkakuji", "yasaka", "kiyomizu", "gion"],
       tips: [
-        "Go early: Fushimi Inari and Arashiyama are magical (and empty) before 08:30.",
-        "Most temples close ~16:30–17:00; Gion & Pontochō are best after dark.",
-        "Kyoto city buses get packed, so use trains where you can. Taxis between nearby temples are reasonable for two.",
-        "Carry cash for temple entry fees (typically ¥400–¥600 each)."
+        "Book Shigetsu at tenryuji.com at least 2 days ahead. It's closed on Thursdays, so our Wednesday works.",
+        "Taxis are worth it today: for two people they cost little more than the buses and save about an hour. Kyoto's buses get packed. GO and Uber both call regular Kyoto taxis.",
+        "Half board: if our included meal is dinner at the hotel, swap Pontochō for it and head back after Gion.",
+        "If it snows overnight, flip the morning: Kinkaku-ji first at 09:00 (taxi ~25 min), then Arashiyama. Snow on the Golden Pavilion is a once-in-a-lifetime sight.",
+        "In Gion stay on the public streets (Hanamikoji's main street, Shirakawa). The side alleys are private, with a ¥10,000 fine for entering, and never photograph geiko or maiko without asking.",
+        "Carry cash for temple fees (~¥500 each)."
       ]
     },
     {
       n: 6, date: "2027-01-14", label: "Thu, 14 Jan", city: "Kyoto → Osaka", glyph: "大阪", glyphNote: "ōsaka",
       title: "On to Osaka", img: "umeda",
-      summary: "A slow last morning in Kyoto, then a short train to Osaka, the city that lives to eat.",
+      summary: "A last Kyoto morning: 1,001 golden statues and a grazing brunch at Nishiki Market, then a short train to Osaka, the city that lives to eat.",
       events: [
-        { time: "Morning", type: "walk", text: "Last Kyoto stroll: Nishiki Market or whichever Day 5 spot we missed." },
-        { time: "10:00", type: "hotel", text: "Check out of Kyoto Universal Hotel Karasuma (leave bags at the front desk if exploring).", booked: true, ref: "kyoto" },
-        { time: "Afternoon", type: "train", text: "Kyoto → Osaka by JR Special Rapid, ~30 min (not included in the package; pay by Suica/ICOCA)." },
+        { time: "08:50", type: "hotel", text: "Check out early (checkout is 10:00) and leave the bags at the front desk.", booked: true, ref: "kyoto" },
+        { time: "09:00", type: "train", text: "Taxi to Sanjūsangen-dō (~10 min, ~¥1,200), or city bus 206/208 from Kyoto Station to Hakubutsukan Sanjūsangendō-mae." },
+        { time: "09:15", type: "walk", text: "Sanjūsangen-dō: 1,001 life-size golden Kannon statues in a 120 m wooden hall, the longest in Japan (¥600; winter hours 09:00–16:00; no photos inside). ~45 min." },
+        { time: "10:15", type: "train", text: "Taxi to Nishiki Market (~15 min, ~¥1,500)." },
+        { time: "10:30", type: "food", text: "Nishiki Market for a grazing brunch: tamagoyaki, soy-milk doughnuts, matcha sweets and pickles. Many stalls close on Wednesdays, which is why it's today." },
+        { time: "12:30", type: "train", text: "Karasuma Line Shijō → Kujō (3 stops, ~6 min) and collect the bags from the hotel." },
+        { time: "13:30", type: "train", text: "Kyoto → Osaka by JR Special Rapid, ~30 min (not included in the package; pay by Suica/ICOCA)." },
         { time: "15:00", type: "hotel", text: "Check in at Ibis budget Osaka Umeda · 2 nights · breakfast included.", booked: true, ref: "osaka" },
         { time: "Sunset", type: "walk", text: "Umeda Sky Building's open-air Floating Garden at sunset (~17:15), then dinner in Dōtonbori." }
       ],
-      ideas: ["nakazakicho", "umeda", "dotonbori"],
+      ideas: ["sanjusangendo", "nishiki", "nakazakicho", "umeda", "dotonbori"],
       tips: [
         "Nakazakicho, right by our hotel, is perfect for a coffee in a converted wooden house.",
         "Midōsuji Line Umeda → Namba (~8 min) for Dōtonbori."
@@ -416,6 +440,14 @@ window.TRIP = {
       name: "Lake Kawaguchi & Oishi Park", local: "河口湖・大石公園", img: "kawaguchiko", near: "Red Line sightseeing bus from the station",
       text: "On calm, clear days Fuji is mirrored in the water, the 'upside-down Fuji'. Oishi Park on the north shore has the classic open view across the lake. The Red Line loop bus runs there from the station (1-day pass ¥1,500). A good swap for the ropeway if we'd rather stay by the water."
     },
+    tenryuji: {
+      name: "Tenryū-ji", local: "天龍寺", img: "tenryuji", near: "Its north gate opens onto the bamboo path",
+      text: "Head temple of the Rinzai Zen school, founded in 1339 and UNESCO-listed. The Sōgen-chi pond garden, laid out by the Zen master Musō Soseki, still looks much as it did 700 years ago and 'borrows' the Arashiyama hills as its backdrop. 30–40 min is enough."
+    },
+    sanjusangendo: {
+      name: "Sanjūsangen-dō", local: "三十三間堂", img: "sanjusangendo", near: "~10 min by taxi from the hotel",
+      text: "A 120 m wooden hall rebuilt in 1266, the longest in Japan, holding 1,001 life-size statues of Kannon, the goddess of mercy, in gilded rows, watched over by Fūjin and Raijin, the gods of wind and thunder. No photos inside, which makes it all the more striking. ¥600."
+    },
     kyotostation: {
       name: "Kyoto Station & Tower", local: "京都駅・京都タワー", img: "kyoto-station", near: "~10 min walk from the hotel",
       text: "Hiroshi Hara's futuristic 1997 station is a sight in itself: ride the escalators up the 171-step grand staircase (lit up after dark) to the free Skyway and rooftop garden."
@@ -438,7 +470,7 @@ window.TRIP = {
     },
     bamboo: {
       name: "Arashiyama Bamboo Grove", local: "竹林の小径", img: "bamboo", near: "JR Sagano Line ~15 min to Saga-Arashiyama",
-      text: "A path through towering green bamboo that creaks and whispers in the wind. Pair it with Tenryū-ji's UNESCO Zen garden and the Togetsukyō 'moon-crossing' bridge. Come before 08:30 for the quiet version."
+      text: "A path through towering green bamboo that creaks and whispers in the wind. Pair it with Tenryū-ji's UNESCO Zen garden and the Togetsukyō 'moon-crossing' bridge. It's quietest early; by late morning it fills up."
     },
     kinkakuji: {
       name: "Kinkaku-ji, the Golden Pavilion", local: "金閣寺", img: "kinkakuji", near: "~40 min by bus from Kyoto Station",
@@ -489,6 +521,11 @@ window.TRIP = {
     { id: "kinkakuji", name: "Kinkaku-ji", type: "idea", lat: 35.0395, lng: 135.7285, region: "kyoto" },
     { id: "bamboo", name: "Arashiyama Bamboo Grove", type: "idea", lat: 35.0170, lng: 135.6713, region: "kyoto" },
     { id: "nishiki", name: "Nishiki Market", type: "idea", lat: 35.0050, lng: 135.7661, region: "kyoto" },
+    { id: "tenryuji", name: "Tenryū-ji", type: "idea", lat: 35.01622, lng: 135.67294, region: "kyoto" },
+    { id: "togetsukyo", name: "Togetsukyō Bridge", type: "idea", lat: 35.0128, lng: 135.6778, region: "kyoto" },
+    { id: "yasaka-jinja", name: "Yasaka Shrine", type: "idea", lat: 35.00360, lng: 135.77826, region: "kyoto" },
+    { id: "pontocho", name: "Pontochō", type: "idea", lat: 35.00425, lng: 135.77121, region: "kyoto" },
+    { id: "sanjusangendo", name: "Sanjūsangen-dō", type: "idea", lat: 34.9880, lng: 135.7718, region: "kyoto" },
     { id: "umeda", name: "Umeda Sky Building", type: "idea", lat: 34.7053, lng: 135.4897, region: "osaka" },
     { id: "dotonbori", name: "Dōtonbori", type: "idea", lat: 34.6687, lng: 135.5013, region: "osaka" }
   ],
@@ -534,11 +571,12 @@ window.TRIP = {
       { id: "wc-ai356", text: "Web check-in: AI 356 Mumbai → Tokyo" },
       { id: "wc-return", text: "Web check-in: NH 412 Kobe → Haneda & AI 355 Haneda → Mumbai" },
       { id: "fuji-trains", text: "Book Fuji Excursion seats for Mon 11 Jan: No. 11 Shinjuku 09:30 → Shimoyoshida, and No. 44 Kawaguchiko 16:48 → Shinjuku (Eki-net)" },
+      { id: "shigetsu", text: "Reserve Shigetsu (Tenryū-ji) vegetarian lunch for Wed 13 Jan, 11:15, Yuki set (at least 2 days ahead)" },
       { id: "skytree-time", text: "Check the Skytree voucher has no fixed entry time (if it does, ask MakeMyTrip for an evening slot)" },
       { id: "vouchers", text: "Download vouchers on both phones + one printed set (Disneyland, Skytree, Shinkansen, Osaka Castle)" },
       { id: "insurance", text: "Save the ACKO travel-insurance policy (covers 08–16 Jan, Japan)" },
       { id: "kyoto-room", text: "Email Kyoto hotel: request a non-smoking twin room" },
-      { id: "kyoto-meal", text: "Confirm Kyoto half board: lunch or dinner, and timings" },
+      { id: "kyoto-meal", text: "Confirm Kyoto half board: lunch or dinner, and timings (decides where we eat on Day 5)" },
       { id: "luggage", text: "Check suitcase size (≤160 cm total for the Shinkansen) and 23 kg limit" },
       { id: "yen", text: "Carry some Japanese yen + forex card / enable international usage" },
       { id: "esim", text: "eSIM or pocket Wi-Fi sorted" },
