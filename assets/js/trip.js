@@ -34,6 +34,10 @@
     bag: '<path d="M6 20a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2"/><path d="M8 18V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v14"/><path d="M10 20h4"/><circle cx="16" cy="20" r="2"/><circle cx="8" cy="20" r="2"/>',
     arrow: '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
     left: '<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>',
+    down: '<path d="m6 9 6 6 6-6"/>',
+    up: '<path d="m18 15-6-6-6 6"/>',
+    chevL: '<path d="m15 18-6-6 6-6"/>',
+    chevR: '<path d="m9 18 6-6-6-6"/>',
     ext: '<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
     star: '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>'
   };
@@ -131,9 +135,11 @@
   }
 
   /* ------------------------------------------------------------------ DAYS */
+  /* Each day is a collapsed card (photo, title, summary). Opening one closes
+     the others; a bar under the top bar says which day you are reading. */
   function days() {
     const today = localDate();
-    $("#days").innerHTML = T.days.map((d) => {
+    $("#days").innerHTML = T.days.map((d, i) => {
       const cls = d.date === today ? "is-today" : live() && d.date < today ? "is-past" : "";
       const evs = d.events.map((e) => `
         <li class="ev ${e.type === "alert" ? "alert" : ""}">
@@ -141,10 +147,12 @@
           <span class="ev-text"><span class="kind">[${KIND[e.type] || e.type}]</span>${esc(e.text)}${e.booked ? mmtBadge() : ""}</span>
         </li>`).join("");
       const ideas = (d.ideas || []).map((k) => T.ideas && T.ideas[k]).filter(Boolean);
-      const booked = d.events.some((e) => e.booked);
+      const nb = d.events.filter((e) => e.booked).length;
+      const next = T.days[i + 1];
+      const peek = [`${d.events.length} stops`, nb ? `${nb} booked` : "", ideas.length ? `${ideas.length} ideas` : ""].filter(Boolean);
       return `
-      <article class="day ${cls}" id="day-${d.n}">
-        <div class="day-meta">
+      <article class="day ${cls}" id="day-${d.n}" data-n="${d.n}">
+        <div class="day-meta" data-toggle>
           <div class="num"><small>day</small>${pad(d.n)}</div>
           <div class="date">${esc(d.label)}</div>
           <div class="city">${esc(d.city)}</div>
@@ -152,18 +160,169 @@
           ${d.glyph ? `<div class="gl">${esc(d.glyph)}</div>` : ""}
         </div>
         <div class="win reveal">
-          ${winBar(`day-${pad(d.n)}.md`, booked ? mmtBadge("in booking") : `<span class="tag idea">free day · nothing booked</span>`)}
-          <div class="day-img"><img src="${img(d.img)}" alt="" loading="lazy"></div>
-          <div class="day-body">
-            <h3>${esc(d.title)}</h3>
-            <p class="summary">${esc(d.summary)}</p>
-            <ol class="events">${evs}</ol>
-            ${ideas.length ? `<div class="ideas"><div class="h">${ic("idea")}// ideas, not booked</div><div class="idea-row">${ideas.map(ideaCard).join("")}</div></div>` : ""}
-            ${d.tips && d.tips.length ? `<div class="tips"><div class="h">/* good to know */</div><ul>${d.tips.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div>` : ""}
+          <div data-toggle>${winBar(`day-${pad(d.n)}.md`, nb ? mmtBadge("in booking") : `<span class="tag idea">free day · nothing booked</span>`)}</div>
+          <div class="day-head" data-toggle role="button" tabindex="0" aria-expanded="false" aria-controls="day-${d.n}-more">
+            <div class="day-img"><img src="${img(d.img)}" alt="" loading="lazy"></div>
+            <div class="day-body">
+              <h3>${esc(d.title)}</h3>
+              <p class="summary">${esc(d.summary)}</p>
+              <div class="day-peek">${peek.map((x) => `<span>${esc(x)}</span>`).join("")}<span class="day-toggle"><span class="o">open the plan</span><span class="c">close</span>${ic("down")}</span></div>
+            </div>
+          </div>
+          <div class="day-more" id="day-${d.n}-more" inert>
+            <div class="day-more-in"><div class="day-body">
+              <ol class="events">${evs}</ol>
+              ${ideas.length ? `<div class="ideas"><div class="h">${ic("idea")}// ideas, not booked</div><div class="idea-row">${ideas.map(ideaCard).join("")}</div></div>` : ""}
+              ${d.tips && d.tips.length ? `<div class="tips"><div class="h">/* good to know */</div><ul>${d.tips.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div>` : ""}
+              <div class="day-foot">
+                <button class="btn" type="button" data-close>${ic("up")}close day ${pad(d.n)}</button>
+                ${next ? `<a class="btn" href="#day-${next.n}">day ${pad(next.n)} · ${esc(next.city)}${ic("arrow")}</a>` : ""}
+              </div>
+            </div></div>
           </div>
         </div>
       </article>`;
     }).join("");
+  }
+
+  function dayNav() {
+    const root = document.documentElement;
+    const list = $("#days");
+    const els = $$(".day", list);
+    if (!els.length) return;
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const topbar = $(".topbar");
+    const setTop = () => root.style.setProperty("--top-h", `${topbar ? topbar.offsetHeight : 0}px`);
+    setTop();
+    if (topbar && window.ResizeObserver) new ResizeObserver(setTop).observe(topbar);
+
+    /* the bar */
+    const bar = document.createElement("nav");
+    bar.className = "daybar"; bar.id = "daybar"; bar.inert = true;
+    bar.setAttribute("aria-label", "Which day");
+    bar.innerHTML = `
+      <div class="wrap db-row">
+        <button class="db-btn" type="button" data-step="-1" aria-label="Previous day">${ic("chevL")}</button>
+        <button class="db-cur" type="button" title="Go to the top of this day">
+          <b class="db-n"></b><span class="db-date"></span><span class="db-where"></span>
+        </button>
+        <span class="db-chips">${T.days.map((d) => `<button class="db-chip" type="button" data-n="${d.n}" title="Day ${d.n} · ${esc(d.label)} · ${esc(d.city)}">${d.n}</button>`).join("")}</span>
+        <button class="db-btn" type="button" data-step="1" aria-label="Next day">${ic("chevR")}</button>
+      </div>
+      <div class="db-prog">${T.days.map(() => "<i></i>").join("")}</div>`;
+    document.body.appendChild(bar);
+    const segs = $$(".db-prog i", bar), chips = $$(".db-chip", bar);
+    const offset = () => (topbar ? topbar.offsetHeight : 0) + bar.offsetHeight + 14;
+
+    const jump = (y) => { root.style.scrollBehavior = "auto"; window.scrollTo(0, y); root.style.scrollBehavior = ""; };
+    const toDay = (el, smooth = true) => {
+      const y = Math.max(0, el.getBoundingClientRect().top + window.scrollY - offset());
+      if (smooth && !reduce) window.scrollTo({ top: y, behavior: "smooth" }); else jump(y);
+    };
+    const setHash = (h) => { try { history.replaceState(null, "", h || location.pathname + location.search); } catch (x) { /* ignore */ } };
+    const setOpen = (el, on, animate = true) => {
+      if (!animate) el.classList.add("no-anim");
+      el.classList.toggle("is-open", on);
+      $(".day-head", el).setAttribute("aria-expanded", on ? "true" : "false");
+      $(".day-more", el).inert = !on;
+      if (!animate) { void el.offsetHeight; requestAnimationFrame(() => el.classList.remove("no-anim")); }
+    };
+    /* Open one day and close the rest. The others close instantly and the page
+       is shifted back so the day you tapped stays where it was, then it scrolls
+       to the top of that day. */
+    const openDay = (n, { scroll = true, animate = true } = {}) => {
+      const el = $(`#day-${n}`, list);
+      if (!el) return;
+      const before = el.getBoundingClientRect().top;
+      els.forEach((x) => { if (x !== el && x.classList.contains("is-open")) setOpen(x, false, false); });
+      const shift = el.getBoundingClientRect().top - before;
+      if (Math.abs(shift) > 1) jump(window.scrollY + shift);
+      if (!el.classList.contains("is-open")) setOpen(el, true, animate);
+      setHash(`#day-${n}`);
+      if (scroll) toDay(el, animate);
+      update();
+    };
+    const closeDay = (el, scroll) => {
+      setOpen(el, false);
+      if (location.hash === `#${el.id}`) setHash("");
+      if (scroll && el.getBoundingClientRect().top < offset()) toDay(el);
+    };
+
+    list.addEventListener("click", (e) => {
+      if (e.target.closest("a")) return;
+      const el = e.target.closest(".day");
+      if (!el) return;
+      if (e.target.closest("[data-close]")) { closeDay(el, true); return; }
+      if (!e.target.closest("[data-toggle]")) return;
+      if (el.classList.contains("is-open")) closeDay(el, false); else openDay(el.dataset.n);
+    });
+    list.addEventListener("keydown", (e) => {
+      if ((e.key === "Enter" || e.key === " ") && e.target.matches(".day-head")) {
+        e.preventDefault();
+        const el = e.target.closest(".day");
+        if (el.classList.contains("is-open")) closeDay(el, false); else openDay(el.dataset.n);
+      }
+    });
+    /* every "#day-N" link on the page (overview cards, experiences, today) opens that day */
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest('a[href^="#day-"]');
+      if (!a || !$(a.getAttribute("href"), list)) return;
+      e.preventDefault();
+      openDay(a.getAttribute("href").slice(5));
+    });
+    window.addEventListener("hashchange", () => {
+      const m = location.hash.match(/^#day-(\d+)$/);
+      if (m) openDay(m[1]);
+    });
+
+    /* which day is under the reading line */
+    let cur = -1, shown = false, ticking = false;
+    function update() {
+      ticking = false;
+      const line = offset() + 24;
+      const first = els[0].getBoundingClientRect(), last = els[els.length - 1].getBoundingClientRect();
+      const show = first.top <= line && last.bottom > line;
+      if (show !== shown) {
+        shown = show; bar.classList.toggle("show", show); bar.inert = !show;
+        document.body.classList.toggle("db-on", show);
+      }
+      let idx = 0;
+      els.forEach((el, i) => { if (el.getBoundingClientRect().top <= line) idx = i; });
+      if (idx !== cur) { cur = idx; paint(); }
+      chips.forEach((c, i) => c.classList.toggle("open", els[i].classList.contains("is-open")));
+    }
+    function paint() {
+      const d = T.days[cur];
+      $(".db-n", bar).textContent = `day ${pad(d.n)}`;
+      $(".db-date", bar).textContent = d.label;
+      $(".db-where", bar).innerHTML = `${esc(d.city)}<span class="db-title"> · ${esc(d.title)}</span>${d.date === localDate() ? ' <span class="db-today">● today</span>' : ""}`;
+      segs.forEach((s, i) => { s.className = i < cur ? "past" : i === cur ? "on" : ""; });
+      chips.forEach((c, i) => c.classList.toggle("on", i === cur));
+      $('[data-step="-1"]', bar).disabled = cur === 0;
+      $('[data-step="1"]', bar).disabled = cur === els.length - 1;
+    }
+    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    bar.addEventListener("click", (e) => {
+      const step = e.target.closest("[data-step]");
+      const chip = e.target.closest(".db-chip");
+      if (step) openDay(T.days[Math.min(els.length - 1, Math.max(0, cur + Number(step.dataset.step)))].n);
+      else if (chip) openDay(chip.dataset.n);
+      else if (e.target.closest(".db-cur")) openDay(T.days[cur].n);
+    });
+
+    /* start: the day in the link, or today while we're away; otherwise all closed */
+    const m = location.hash.match(/^#day-(\d+)$/);
+    const td = live() ? todayDay() : null;
+    const start = m ? m[1] : td ? td.n : null;
+    if (start != null && $(`#day-${start}`, list)) {
+      openDay(start, { scroll: !!m, animate: false });
+      let touched = false;
+      ["wheel", "touchstart", "keydown"].forEach((ev) => window.addEventListener(ev, () => { touched = true; }, { once: true, passive: true }));
+      if (m) window.addEventListener("load", () => { if (!touched) toDay($(`#day-${start}`, list), false); }, { once: true });
+    }
+    update();
   }
   const ideaCard = (i) => `
     <div class="idea">
@@ -444,7 +603,7 @@
 
   function boot() {
     if (T.accent) document.body.style.setProperty("--accent", T.accent);
-    hero(); overview(); bookingInfo(); days(); flights(); hotels(); experiences(); know(); checklist(); contacts(); credits(); vault(); chrome();
+    hero(); overview(); bookingInfo(); days(); dayNav(); flights(); hotels(); experiences(); know(); checklist(); contacts(); credits(); vault(); chrome();
     try { mapInit(); } catch (e) { $("#map").innerHTML = `<div class="map-fallback">// map failed to load</div>`; }
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
