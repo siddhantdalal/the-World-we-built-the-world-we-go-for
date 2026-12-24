@@ -106,6 +106,26 @@ code, .mono { font-family: var(--mono); }
 .win-bar .file { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .win-bar .meta { margin-left: auto; display: inline-flex; gap: 8px; align-items: center; white-space: nowrap; }
 
+/* ---------------------------------------------- soft edges on every photo */
+/* Photos fade into whatever is behind them on all four sides instead of
+   ending in a hard rectangle. Two gradients are intersected: left/right and
+   top/bottom. */
+:root {
+  --fade-x: linear-gradient(to right, transparent 0%, #000 13%, #000 87%, transparent 100%);
+  --fade-y: linear-gradient(to bottom, transparent 0%, #000 13%, #000 80%, transparent 100%);
+}
+.day-img img, .chapter .ph img, .idea img, .stay-img img, .exp-img img, .trip-card .ph img, .hero-bg {
+  -webkit-mask-image: var(--fade-x), var(--fade-y);
+  -webkit-mask-composite: source-in;
+  mask-image: var(--fade-x), var(--fade-y);
+  mask-composite: intersect;
+}
+/* the full-screen cover photo gets a wider, gentler fade */
+.hero-bg {
+  --fade-x: linear-gradient(to right, transparent 0%, #000 9%, #000 91%, transparent 100%);
+  --fade-y: linear-gradient(to bottom, transparent 0%, #000 12%, #000 72%, transparent 100%);
+}
+
 /* tags */
 .tag {
   display: inline-flex; align-items: center; gap: 5px; font-family: var(--mono); font-size: .7rem; font-weight: 600;
@@ -218,7 +238,7 @@ section { position: relative; padding: 84px 0; }
 .day.is-today .win { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 0 60px -10px color-mix(in srgb, var(--accent) 50%, transparent); }
 .day.is-past { opacity: .6; }
 
-.day-img { position: relative; aspect-ratio: 16 / 7; overflow: hidden; background: var(--panel-2); }
+.day-img { position: relative; aspect-ratio: 16 / 7; overflow: hidden; }
 .day-img img { width: 100%; height: 100%; object-fit: cover; }
 .day-img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(15,20,28,.95) 0%, rgba(15,20,28,0) 60%); }
 .day-body { padding: 4px 24px 24px; position: relative; }
