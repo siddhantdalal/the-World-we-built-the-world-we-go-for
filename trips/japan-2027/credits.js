@@ -9,6 +9,14 @@ window.CREDITS = [
   "source": "https://commons.wikimedia.org/wiki/File:2021_Sagano_Bamboo_forest_in_Arashiyama,_Kyoto,_Japan.jpg"
  },
  {
+  "img": "chureito",
+  "label": "Chūreitō Pagoda & Mt. Fuji",
+  "author": "lumoplank",
+  "license": "CC0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Fujiyoshida_-_Fujiyoshida6761.jpg"
+ },
+ {
   "img": "dotonbori",
   "label": "Dōtonbori, Osaka",
   "author": "Type specimen",
@@ -41,6 +49,14 @@ window.CREDITS = [
   "source": "https://commons.wikimedia.org/wiki/File:All_haneda.jpg"
  },
  {
+  "img": "hoto",
+  "label": "Hōtō noodles",
+  "author": "Jungle",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Houtou.jpg"
+ },
+ {
   "img": "kinkakuji",
   "label": "Kinkaku-ji",
   "author": "Nacaru",
@@ -71,6 +87,22 @@ window.CREDITS = [
   "license": "CC0",
   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "source": "https://commons.wikimedia.org/wiki/File:Kyoto-STA_Central.jpg"
+ },
+ {
+  "img": "kawaguchiko",
+  "label": "Lake Kawaguchi & Mt. Fuji",
+  "author": "Marion & Christoph Aistleitner",
+  "license": "CC0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Fuji_Kawaguchi_357.JPG"
+ },
+ {
+  "img": "tenjo",
+  "label": "Mt. Fuji from Mt. Tenjō",
+  "author": "663highland",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:170505_Views_of_Mount_Fuji_from_Tenjoyama_Park_Fujikawaguchiko_Yamanashi_pref_Japan02s3.jpg"
  },
  {
   "img": "bom",

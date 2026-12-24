@@ -19,6 +19,7 @@ window.TRIP = {
   regions: [
     { id: "all", label: "All" },
     { id: "tokyo", label: "Tokyo" },
+    { id: "fuji", label: "Mt. Fuji" },
     { id: "kyoto", label: "Kyoto" },
     { id: "osaka", label: "Osaka & Kobe" }
   ],
@@ -52,7 +53,7 @@ window.TRIP = {
   cities: [
     {
       id: "tokyo", name: "Tokyo", local: "東京", nights: 3, dates: "9 – 12 Jan", img: "shibuya", day: 1,
-      text: "A city of 37 million that somehow feels calm. Neon canyons and quiet shrine lanes, the world's busiest crossing and tiny eight-seat bars. Our base is Higashi-Nihombashi in old Edo's merchant quarter, one subway line away from Haneda, Asakusa and the Skytree."
+      text: "A city of 37 million that somehow feels calm. Neon canyons and quiet shrine lanes, the world's busiest crossing and tiny eight-seat bars. Our base is Higashi-Nihombashi in old Edo's merchant quarter, one subway line away from Haneda, Asakusa and the Skytree. Plus a day trip to the foot of Mount Fuji."
     },
     {
       id: "kyoto", name: "Kyoto", local: "京都", nights: 2, dates: "12 – 14 Jan", img: "kiyomizu", day: 4,
@@ -177,8 +178,9 @@ window.TRIP = {
       about: "At 634 m, the Skytree is the tallest tower in the world. Its silhouette borrows from Japanese craft, with the gentle curve of a sword blade and the sori of temple roofs. Its earthquake-proof core copies the central pillar of ancient five-storey pagodas. The Tembo Deck wraps 360° in floor-to-ceiling glass; on a clear winter day Mount Fuji floats on the south-western horizon.",
       access: "Toei Asakusa Line straight from our hotel's station (Higashi-nihombashi) to Oshiage (Skytree), ~10 min, no changes.",
       tips: [
-        "Go around 15:30 to see the city by day, watch the sunset (~16:45), then the lights come on.",
-        "Winter air is the clearest of the year, the best chance of seeing Fuji.",
+        "Our plan: up around 19:30 after the Fuji day trip, for the full night view (last entry 21:00, closes 22:00).",
+        "If Fuji is clouded out and we stay in Tokyo, come at 15:30 instead and stay for the sunset (~16:45).",
+        "Our booking shows only a date, no time slot. Check the voucher when it arrives; if it has a time, ask MakeMyTrip to move it to the evening.",
         "The 340 floor has a glass-floor panel. Look down 340 m if you dare.",
         "Tokyo Solamachi, the mall at the base, is great for souvenirs and a warm dinner."
       ],
@@ -236,16 +238,22 @@ window.TRIP = {
     {
       n: 1, date: "2027-01-09", label: "Sat, 09 Jan", city: "Tokyo", glyph: "東京", glyphNote: "tōkyō",
       title: "Konnichiwa, Tokyo", img: "nihonbashi",
-      summary: "We land before dawn. Drop the bags at the hotel, find a warm breakfast and ease into the city. Hotel check-in is at 15:00, so nap first, explore later.",
+      summary: "We land before dawn. Drop the bags at the hotel, then a gentle first morning in Asakusa, just 7 minutes away, before check-in at 15:00 and a well-earned nap.",
       events: [
         { time: "04:55", type: "flight", text: "Land at Haneda Airport, Terminal 3. Immigration, bags, then pick up Suica cards.", booked: true, ref: "AI356" },
         { time: "06:30", type: "train", text: "Keikyu Airport Line → Toei Asakusa Line to Higashi-nihombashi (~35 min; many trains run straight through, no change)." },
         { time: "07:15", type: "hotel", text: "Leave luggage at APA Hotel Higashi Nihombashi Ekimae (check-in opens 15:00).", booked: true, ref: "tokyo" },
-        { time: "15:00", type: "hotel", text: "Check in · 3 nights · Double room, non-smoking · breakfast included.", booked: true, ref: "tokyo" },
+        { time: "08:00", type: "food", text: "Warm breakfast near the hotel: a konbini, a café in Ningyocho, or a bowl of soba." },
+        { time: "09:00", type: "train", text: "Toei Asakusa Line, Higashi-nihombashi → Asakusa (3 stops, ~7 min)." },
+        { time: "09:15", type: "walk", text: "Sensō-ji & Nakamise-dori: under the giant red lantern of Kaminarimon, incense at the main hall (opens 06:30 in winter), street snacks as the Nakamise stalls open." },
+        { time: "12:00", type: "food", text: "Lunch in Asakusa: tempura, soba or monjayaki." },
+        { time: "13:30", type: "walk", text: "Back towards the hotel: coffee and taiyaki around Ningyocho until check-in." },
+        { time: "15:00", type: "hotel", text: "Check in · 3 nights · Double room, non-smoking · breakfast included. Nap!", booked: true, ref: "tokyo" },
         { time: "Evening", type: "walk", text: "Shibuya Crossing & Shibuya Sky at night, or an easy local dinner around Ningyocho." }
       ],
-      ideas: ["ningyocho", "shibuya"],
+      ideas: ["sensoji", "ningyocho", "shibuya"],
       tips: [
+        "Sensō-ji's grounds never close and it's calmest before ~10:00. It's lit up every evening too, if we'd rather come back after dark.",
         "Get a Welcome Suica at Haneda, or add Suica to Apple Wallet before landing. It pays for trains, buses, vending machines and konbini.",
         "Jet-lag rule: stay awake until at least 20:00 local time."
       ]
@@ -265,18 +273,29 @@ window.TRIP = {
       ]
     },
     {
-      n: 3, date: "2027-01-11", label: "Mon, 11 Jan", city: "Tokyo", glyph: "空", glyphNote: "sora · sky",
-      title: "Old Asakusa & the Skytree", img: "skytree",
-      summary: "Coming of Age Day, a national holiday. Morning among the lanterns of Tokyo's oldest temple, then up 350 m for sunset over the whole city.",
+      n: 3, date: "2027-01-11", label: "Mon, 11 Jan", city: "Mt. Fuji day trip", glyph: "富士", glyphNote: "fuji · Mount Fuji",
+      title: "Mt. Fuji & the Skytree by night", img: "chureito",
+      summary: "Coming of Age Day, a national holiday. A day trip to the foot of Mount Fuji: the red Chūreitō pagoda, hōtō noodles by Lake Kawaguchi and a ropeway ride up for the big view. Then back to Tokyo to see the whole city lit up from 350 m.",
       events: [
-        { time: "Morning", type: "walk", text: "Sensō-ji & Nakamise-dori in Asakusa: Thunder Gate, incense and street snacks (7 min on the Asakusa Line)." },
-        { time: "Midday", type: "food", text: "Lunch in Asakusa: tempura, soba or monjayaki." },
-        { time: "15:30", type: "ticket", text: "Tokyo Skytree, Tembo Deck at 350 m. Stay for sunset (~16:45) and the night view.", booked: true, ref: "skytree" },
-        { time: "Evening", type: "walk", text: "Dinner and souvenir hunting at Tokyo Solamachi, then ~10 min straight back to the hotel." }
+        { time: "08:45", type: "train", text: "Leave the hotel. Walk underground to Bakuro-yokoyama (linked to Higashi-nihombashi), then Toei Shinjuku Line straight to Shinjuku (~17 min, no change). Allow ~10 min to walk to the JR platforms." },
+        { time: "09:30", type: "train", text: "Fuji Excursion 11 · Shinjuku → Shimoyoshida, arrive 11:14 · all seats reserved · ¥4,010 each." },
+        { time: "11:15", type: "walk", text: "Follow the signs from Shimoyoshida Station to Arakurayama Sengen Park, then 398 steps up to the Chūreitō Pagoda deck: the five-storey pagoda with Fuji right behind it (~30 min station to deck)." },
+        { time: "12:45", type: "train", text: "Fujikyu Line, Shimoyoshida → Kawaguchiko (~15 min, ¥310, Suica works). Trains every 20–30 min; the express ones cost ¥400 extra." },
+        { time: "13:15", type: "food", text: "Lunch: hōtō, Yamanashi's thick noodles simmered in miso with pumpkin, at Hōtō Fudō across from Kawaguchiko Station (~11:00–19:00)." },
+        { time: "14:15", type: "walk", text: "Walk ~15 min to the Mt. Fuji Panoramic Ropeway, then 3 min up Mt. Tenjō (1,075 m): Fuji above the lake, a rabbit shrine and a tea house. ¥1,200 return." },
+        { time: "15:45", type: "walk", text: "Ride down and wander the lakeshore back to the station as the light turns gold." },
+        { time: "16:48", type: "train", text: "Fuji Excursion 44 · Kawaguchiko → Shinjuku, arrive 18:46 · ¥4,200 each. (Earlier option: No. 78 at 16:12, arrives 18:29.)" },
+        { time: "18:50", type: "train", text: "Toei Shinjuku Line → Bakuro-yokoyama, walk across to Higashi-nihombashi, Asakusa Line → Oshiage (~40 min). Easy to drop the day bags at the hotel on the way." },
+        { time: "19:30", type: "ticket", text: "Tokyo Skytree, Tembo Deck at 350 m: Tokyo glittering in every direction. Last entry 21:00.", booked: true, ref: "skytree" },
+        { time: "20:45", type: "food", text: "Dinner and souvenirs at Tokyo Solamachi (restaurant floors open till 23:00), then ~10 min straight back to the hotel." }
       ],
-      ideas: ["sensoji"],
+      ideas: ["chureito", "tenjo", "hoto", "kawaguchiko"],
       tips: [
-        "Seijin no Hi (Coming of Age Day): you'll likely see young adults in dazzling furisode kimono at shrines and temples.",
+        "Book both trains now. Fuji Excursion seats for 11 Jan went on sale on 11 Dec (10:00 JST), and holiday trains sell out. Use JR East's Eki-net (English site). No seats left? Highway bus from Tokyo Station 09:20 → Kawaguchiko 11:20 (¥2,300, Japan Bus Online).",
+        "Come back by train, not bus: it's the last day of a 3-day weekend and the expressway into Tokyo jams in the evening.",
+        "Check Fuji the night before (search 富士山ライブカメラ for live cams). If it's hidden all day, cancel the trains (small fee) and do the Skytree at sunset instead.",
+        "Below freezing at the lake in the morning and only ~5 °C by afternoon, and the steps can be icy: thermals, gloves, grippy shoes.",
+        "Seijin no Hi: look out for young women in furisode kimono at shrines today.",
         "Pack tonight: Tokyo checkout is at 10:00 tomorrow."
       ]
     },
@@ -381,6 +400,22 @@ window.TRIP = {
       name: "Sensō-ji, Asakusa", local: "浅草寺", img: "sensoji", near: "7 min on the Asakusa Line",
       text: "Tokyo's oldest temple, founded in 628 after two fishermen netted a statue of Kannon from the Sumida River. Walk under the giant red lantern of Kaminarimon, snack along Nakamise-dori, and draw an omikuji fortune. Grounds open 24 h; quietest early morning."
     },
+    chureito: {
+      name: "Chūreitō Pagoda", local: "忠霊塔", img: "chureito", near: "~30 min on foot from Shimoyoshida Station",
+      text: "A five-storey pagoda on Mt. Arakura, built in the 1960s as a peace memorial, with Mount Fuji rising right behind it: the postcard view of Japan. Climb the 398 steps of Arakura Fuji Sengen Shrine to the viewing deck. In January the snow cap is at its fullest. Open 24 h, free."
+    },
+    tenjo: {
+      name: "Mt. Fuji Panoramic Ropeway", local: "富士山パノラマロープウェイ", img: "tenjo", near: "~15 min walk from Kawaguchiko Station",
+      text: "A 3-minute gondola up Mt. Tenjō (1,075 m), the setting of the folk tale Kachi-kachi Yama, where a clever rabbit outwits a tanuki. At the top: Fuji across the lake, the little rabbit shrine, a bell to ring and the Tanuki tea house. ¥1,200 return. Winter hours are shorter, so check the last car down."
+    },
+    hoto: {
+      name: "Hōtō noodles", local: "ほうとう", img: "hoto", near: "Hōtō Fudō, opposite Kawaguchiko Station",
+      text: "Yamanashi's winter comfort food: thick, flat noodles simmered in an iron pot of miso broth with pumpkin, mushrooms and vegetables. Perfect after a cold morning. The stock is often fish- or meat-based; ask for a vegetarian version if needed."
+    },
+    kawaguchiko: {
+      name: "Lake Kawaguchi & Oishi Park", local: "河口湖・大石公園", img: "kawaguchiko", near: "Red Line sightseeing bus from the station",
+      text: "On calm, clear days Fuji is mirrored in the water, the 'upside-down Fuji'. Oishi Park on the north shore has the classic open view across the lake. The Red Line loop bus runs there from the station (1-day pass ¥1,500). A good swap for the ropeway if we'd rather stay by the water."
+    },
     kyotostation: {
       name: "Kyoto Station & Tower", local: "京都駅・京都タワー", img: "kyoto-station", near: "~10 min walk from the hotel",
       text: "Hiroshi Hara's futuristic 1997 station is a sight in itself: ride the escalators up the 171-step grand staircase (lit up after dark) to the free Skyway and rooftop garden."
@@ -440,6 +475,12 @@ window.TRIP = {
     { id: "kyoto-st", name: "Kyoto Station", type: "booked", lat: 34.9856, lng: 135.7586, region: "kyoto" },
     { id: "castle", name: "Osaka Castle", type: "booked", lat: 34.6872, lng: 135.5258, region: "osaka" },
     { id: "sensoji", name: "Sensō-ji", type: "idea", lat: 35.7147, lng: 139.7968, region: "tokyo" },
+    { id: "shinjuku", name: "Shinjuku Station (Fuji Excursion)", type: "idea", lat: 35.6896, lng: 139.7006, region: "tokyo" },
+    { id: "chureito", name: "Chūreitō Pagoda", type: "idea", lat: 35.50129, lng: 138.80136, region: "fuji" },
+    { id: "shimoyoshida", name: "Shimoyoshida Station", type: "idea", lat: 35.49773, lng: 138.80353, region: "fuji" },
+    { id: "kawaguchiko", name: "Kawaguchiko Station", type: "idea", lat: 35.49853, lng: 138.76864, region: "fuji" },
+    { id: "ropeway", name: "Mt. Fuji Panoramic Ropeway", type: "idea", lat: 35.50378, lng: 138.77441, region: "fuji" },
+    { id: "oishi", name: "Oishi Park", type: "idea", lat: 35.52329, lng: 138.74654, region: "fuji" },
     { id: "shibuya", name: "Shibuya Crossing", type: "idea", lat: 35.6595, lng: 139.7006, region: "tokyo" },
     { id: "fushimi", name: "Fushimi Inari-taisha", type: "idea", lat: 34.9672, lng: 135.7728, region: "kyoto" },
     { id: "kiyomizu", name: "Kiyomizu-dera", type: "idea", lat: 34.9950, lng: 135.7850, region: "kyoto" },
@@ -451,7 +492,7 @@ window.TRIP = {
     { id: "umeda", name: "Umeda Sky Building", type: "idea", lat: 34.7053, lng: 135.4897, region: "osaka" },
     { id: "dotonbori", name: "Dōtonbori", type: "idea", lat: 34.6687, lng: 135.5013, region: "osaka" }
   ],
-  journeyLine: [[35.5494, 139.7798], [35.6922, 139.7852], [35.6812, 139.7669], [34.9856, 135.7586], [34.70548, 135.50404], [34.6328, 135.2239], [35.5494, 139.7798]],
+  journeyLine: [[35.5494, 139.7798], [35.6922, 139.7852], [35.6896, 139.7006], [35.49773, 138.80353], [35.49853, 138.76864], [35.6896, 139.7006], [35.6922, 139.7852], [35.6812, 139.7669], [34.9856, 135.7586], [34.70548, 135.50404], [34.6328, 135.2239], [35.5494, 139.7798]],
 
   /* --------------------------------------------------------- GOOD TO KNOW */
   heads: [
@@ -459,7 +500,7 @@ window.TRIP = {
     { icon: "plane", title: "Haneda T2 → T3 connection", text: "We land at Terminal 2 (08:15) and fly home from Terminal 3 (10:50). Take the free shuttle bus; ANA suggests ~75 min for this transfer. At Kobe, ask to check bags through to Mumbai." },
     { icon: "hotel", title: "Kyoto room is \"Smoking\"", text: "The Kyoto booking is a Twin Room, Smoking. Email unikyotokarasuma@gmail.com early to request a non-smoking room." },
     { icon: "sun", title: "We land at 04:55", text: "Tokyo hotel check-in is 15:00. Drop bags at the hotel first thing, have breakfast, nap if needed, then explore." },
-    { icon: "flag", title: "Long weekend: Coming of Age Day", text: "Mon 11 Jan 2027 is Seijin no Hi, a national holiday. Disneyland (Sun) and the Skytree (Mon) will be busier than usual." },
+    { icon: "flag", title: "Long weekend: Coming of Age Day", text: "Mon 11 Jan 2027 is Seijin no Hi, a national holiday. Disneyland (Sun) will be busier than usual, our Fuji trains (Mon) sell out early, and roads back into Tokyo jam that evening, so we return by train." },
     { icon: "train", title: "Big suitcases on the Shinkansen", text: "Bags over 160 cm total (L+W+H) need an oversized-luggage seat reservation. Alternative: send suitcases Tokyo hotel → Kyoto hotel by takkyubin (next-day)." },
     { icon: "train", title: "Kyoto → Osaka isn't in the package", text: "Easy and cheap: JR Special Rapid, ~30 min. Same for all day-to-day city travel. Use Suica/ICOCA." },
     { icon: "yen", title: "Cash still matters", text: "Cards work in most places, but temples, small eateries and market stalls are often cash-only. Withdraw yen at 7-Eleven ATMs." }
@@ -492,6 +533,8 @@ window.TRIP = {
       { id: "passport", text: "Passports valid until at least 16 Jul 2027" },
       { id: "wc-ai356", text: "Web check-in: AI 356 Mumbai → Tokyo" },
       { id: "wc-return", text: "Web check-in: NH 412 Kobe → Haneda & AI 355 Haneda → Mumbai" },
+      { id: "fuji-trains", text: "Book Fuji Excursion seats for Mon 11 Jan: No. 11 Shinjuku 09:30 → Shimoyoshida, and No. 44 Kawaguchiko 16:48 → Shinjuku (Eki-net)" },
+      { id: "skytree-time", text: "Check the Skytree voucher has no fixed entry time (if it does, ask MakeMyTrip for an evening slot)" },
       { id: "vouchers", text: "Download vouchers on both phones + one printed set (Disneyland, Skytree, Shinkansen, Osaka Castle)" },
       { id: "insurance", text: "Save the ACKO travel-insurance policy (covers 08–16 Jan, Japan)" },
       { id: "kyoto-room", text: "Email Kyoto hotel: request a non-smoking twin room" },
@@ -506,6 +549,7 @@ window.TRIP = {
       { id: "meds", text: "Medicines with prescriptions in original packaging" }
     ]},
     { group: "In Japan", items: [
+      { id: "fuji-check", text: "Day 2 night: check the Fuji forecast and live cams. If it's hidden all day, cancel the trains and do the Skytree at sunset" },
       { id: "takkyubin", text: "Day 3: decide whether to forward suitcases Tokyo → Kyoto" },
       { id: "osaka-trains", text: "Day 7 night: check first trains to Kobe Airport; ask hotel about a taxi" },
       { id: "bags-through", text: "Day 8: at Kobe check-in, ask to check bags through to Mumbai" }
