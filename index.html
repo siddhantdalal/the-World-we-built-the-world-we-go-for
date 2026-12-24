@@ -2,17 +2,64 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The world we built, the world we go for</title>
 <meta name="robots" content="noindex, nofollow">
-<title>Japan · January 2027</title>
-<style>
-  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#F5EFE4;color:#1F1A17;font-family:Georgia,serif;text-align:center}
-  h1{font-size:clamp(3rem,12vw,7rem);margin:0;font-weight:700;letter-spacing:-.02em}
-  p{color:#6b5f55;letter-spacing:.2em;text-transform:uppercase;font:500 .8rem system-ui,sans-serif}
-  .seal{display:inline-block;background:#B83A2E;color:#F5EFE4;padding:.4rem .55rem;border-radius:6px;transform:rotate(-6deg);font-size:1.6rem}
-</style>
+<meta name="theme-color" content="#07090D">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2307090D'/%3E%3Ctext x='5' y='22' font-family='monospace' font-weight='700' font-size='16' fill='%234ADE80'%3E%3E_%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body>
-  <div><span class="seal">旅</span><h1>Japan</h1><p>Tokyo · Kyoto · Osaka — 8–16 Jan 2027</p><p>The full plan is being built…</p></div>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="./"><span class="prompt">~/</span><b>the-world-we-go-for</b></a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#trips">trips</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="home-hero">
+    <div class="wrap">
+      <h1>The world we built,<br><span class="l2">the world we go for.</span></h1>
+      <p class="sub">// <b id="names"></b> · our travel log, every trip, every detail</p>
+      <div class="win terminal">
+        <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><span class="file">zsh · ~/the-world-we-go-for</span></div>
+        <div class="term" id="term" aria-live="polite"></div>
+      </div>
+      <div class="home-stats" id="home-stats"></div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section id="trips">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-path"><span class="n">$</span> ls ~/trips/</div>
+        <h2>trips<span class="ext">/</span></h2>
+        <p class="sec-lead">tap a trip to open its full plan</p>
+      </div>
+      <div class="trip-grid" id="trip-grid"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <span class="sig">built by us, for <b>the world we go for</b></span>
+      <span>© <span id="yr"></span></span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/trips.js" defer></script>
+<script src="assets/js/home.js" defer></script>
 </body>
 </html>

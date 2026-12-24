@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Japan · Jan 2027</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#07090D">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2307090D'/%3E%3Ctext x='5' y='22' font-family='monospace' font-weight='700' font-size='16' fill='%23FF5D5D'%3E%3E_%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../../"><span class="prompt">~/</span><b>trips</b><span>/japan-2027</span></a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#overview">overview</a>
+      <a href="#itinerary">itinerary</a>
+      <a href="#flights">flights</a>
+      <a href="#stays">stays</a>
+      <a href="#experiences">experiences</a>
+      <a href="#map-sec">map</a>
+      <a href="#know">heads-up</a>
+      <a href="#checklist">checklist</a>
+      <a href="#vault">vault</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-bg" role="img" aria-label="Trip cover photo"></div>
+  <div class="hero-inner">
+    <div class="wrap">
+      <a class="back" href="../../">← all trips</a>
+      <div class="term-line" id="term-line"></div>
+      <h1 id="hero-title"></h1>
+      <div class="hero-route" id="hero-route"></div>
+      <div class="hero-meta" id="hero-meta"></div>
+      <div class="countdown" id="countdown" aria-live="polite"></div>
+    </div>
+  </div>
+  <span class="hero-credit" id="hero-credit"></span>
+</section>
+
+<main>
+  <section id="overview">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-path"><span class="n">01</span> ~/japan-2027/</div>
+        <h2>overview<span class="ext">.md</span></h2>
+        <p class="sec-lead">3 cities, 7 nights. Everything booked, every detail, one page.</p>
+      </div>
+      <div class="stats" id="stats"></div>
+      <div class="win reveal" style="margin-bottom:34px">
+        <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><span class="file">route.sh</span></div>
+        <div class="route" id="route"></div>
+      </div>
+      <div class="chapters" id="chapters"></div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section id="itinerary">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-path"><span class="n">02</span> ~/japan-2027/</div>
+        <h2>itinerary<span class="ext">.log</span></h2>
+        <p class="sec-lead">day by day · <span class="c-green">booked</span> items are confirmed in the MakeMyTrip booking · <span class="c-violet">ideas</span> are optional</p>
+      </div>
+      <div class="days" id="days"></div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section id="flights">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-path"><span class="n">03</span> ~/japan-2027/</div>
+        <h2>flights<span class="ext">.json</span></h2>
+        <p class="sec-lead">3 flights · economy · all on one booking. PNR and e-tickets unlock from the vault.</p>
+      </div>
+      <div class="passes" id="passes"></div>
+      <div class="win rules reveal" id="rules"></div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section id="stays">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-path"><span class="n">04</span> ~/japan-2027/</div>
+        <h2>stays<span class="ext">.yml</span></h2>
+        <p class="sec-lead">3 hotels · tap directions to open Google Maps, or call/email the hotel directly</p>
+      </div>
+      <div class="stays" id="stay-list"></div>
+      <p class="note-line" id="hotel-fine"></p>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section id="experiences">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-path"><span class="n">05</span> ~/japan-2027/</div>
+        <h2>experiences<span class="ext">.md</span></h2>
+        <p class="sec-lead">4 booked experiences · printed or mobile voucher works for each</p>
+      </div>
+      <div class="exps" id="exps"></div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section id="map-sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-path"><span class="n">06</span> ~/japan-2027/</div>
+        <h2>map<span class="ext">.geojson</span></h2>
+        <p class="sec-lead">hotels, bookings and ideas · tap a pin for Google Maps</p>
+      </div>
+      <div class="map-tools">
+        <div class="seg" id="map-seg"></div>
+        <div class="legend"><span><i class="mk hotel"></i>hotel</span><span><i class="mk booked"></i>booked</span><span><i class="mk idea"></i>idea</span><span><i class="mk air"></i>airport</span></div>
+      </div>
+      <div class="win reveal">
+        <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><span class="file">map.geojson</span></div>
+        <div id="map"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section id="know">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-path"><span class="n">07</span> ~/japan-2027/</div>
+        <h2>heads-up<span class="ext">.log</span></h2>
+        <p class="sec-lead">things in the booking worth acting on, plus local basics</p>
+      </div>
+      <div class="win reveal">
+        <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><span class="file">warnings.log</span></div>
+        <div class="logs" id="logs"></div>
+      </div>
+      <div class="two">
+        <div class="win reveal">
+          <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><span class="file">japan.env</span></div>
+          <div class="env" id="env"></div>
+        </div>
+        <div class="win reveal" id="phrases-win">
+          <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><span class="file">phrases.txt</span></div>
+          <div class="phrases" id="phrases"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section id="checklist">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-path"><span class="n">08</span> ~/japan-2027/</div>
+        <h2>todo<span class="ext">.md</span></h2>
+        <p class="sec-lead">tick things off as we go</p>
+      </div>
+      <div class="todo-wrap">
+        <div class="win progress reveal">
+          <div class="big" id="prog-num">0%</div>
+          <div class="bar" id="prog-bar"></div>
+          <small id="prog-text"></small>
+          <p class="note">Ticks are saved in this browser, on this device.</p>
+        </div>
+        <div class="win reveal">
+          <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><span class="file">todo.md</span></div>
+          <div id="todos"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section id="vault">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-path"><span class="n">09</span> ~/japan-2027/</div>
+        <h2>vault<span class="ext">.enc</span></h2>
+        <p class="sec-lead">PNRs, e-tickets and booking IDs are AES-256 encrypted. This site is public, so they only appear after unlocking.</p>
+      </div>
+      <div class="win lock" id="lock">
+        <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><span class="file">secrets.enc</span><span class="meta"><span class="tag warn">locked</span></span></div>
+        <div class="lock-b">
+          <p>Enter our passphrase to reveal every booking reference on this page, with copy buttons.</p>
+          <form id="vault-form" autocomplete="off">
+            <span class="p">$ unlock</span>
+            <input type="password" id="vault-pass" placeholder="passphrase" aria-label="Vault passphrase" autocomplete="current-password">
+            <button class="btn primary" type="submit">enter ↵</button>
+          </form>
+          <label class="remember"><input type="checkbox" id="vault-remember" checked> remember on this device</label>
+          <div class="err" id="vault-err" role="status"></div>
+        </div>
+      </div>
+      <div id="vault-open" hidden>
+        <div class="vault-top"><span>✓ decrypted · all references shown on the page too</span><button class="btn" id="vault-lock" type="button">lock &amp; forget</button></div>
+        <div class="vault-grid" id="vault-grid"></div>
+      </div>
+
+      <div class="sec-head" style="margin-top:70px">
+        <div class="sec-path"><span class="n">10</span> ~/japan-2027/</div>
+        <h2>contacts<span class="ext">.vcf</span></h2>
+        <p class="sec-lead">tap to call or email</p>
+      </div>
+      <div class="contacts" id="contacts"></div>
+      <p class="perks" id="perks"></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <span class="sig">built by us, for <b>the world we go for</b></span>
+      <a class="btn" href="../../">← all trips</a>
+    </div>
+    <details>
+      <summary>photo credits</summary>
+      <ul class="credits" id="credits"></ul>
+      <p style="margin-top:10px">Photos from Wikimedia Commons under their free licences (hotel photos show the neighbourhood, not the hotel). Icons: Lucide (ISC). Map © OpenStreetMap contributors, © CARTO.</p>
+    </details>
+  </div>
+</footer>
+
+<a class="btn primary fab" id="fab" href="#itinerary">● jump to today</a>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
+<script src="data.js" defer></script>
+<script src="credits.js" defer></script>
+<script src="vault.js" defer onerror="this.remove()"></script>
+<script src="../../assets/js/trip.js" defer></script>
+</body>
+</html>

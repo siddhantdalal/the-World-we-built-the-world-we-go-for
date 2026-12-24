@@ -1,5 +1,5 @@
 /* ==========================================================================
-   OUR JAPAN TRIP: all the plan's content lives in this one file.
+   JAPAN · JAN 2027: all of this trip's content lives in this one file.
    To add or change something, edit the objects below; the page re-renders
    from this data. Booking references (PNRs, e-tickets, booking IDs) are NOT
    here on purpose: they live in the encrypted vault (see README).
@@ -7,8 +7,21 @@
    ========================================================================== */
 
 window.TRIP = {
+  slug: "japan-2027",
   title: "Japan",
+  glyph: "日本",
+  accent: "#FF5D5D",             // this trip's highlight colour in the shared theme
   subtitle: "The Best of Japan",
+  countdownLabel: "until AI 356 takes off from Mumbai",
+  heroImg: "hero",
+  heroCredit: "Yasaka Pagoda, Kyoto",
+  routeModes: ["plane", "train", "train", "plane"],
+  regions: [
+    { id: "all", label: "All" },
+    { id: "tokyo", label: "Tokyo" },
+    { id: "kyoto", label: "Kyoto" },
+    { id: "osaka", label: "Osaka & Kobe" }
+  ],
   packageName: "7N/8D · Standard · The Best of Japan – Express Holiday",
   bookedVia: "MakeMyTrip",
   bookedOn: "Mon, 21 Dec 2026",
@@ -16,11 +29,11 @@ window.TRIP = {
   departure: "2027-01-08T17:20:00+05:30",   // AI 356 leaves Mumbai
   homecoming: "2027-01-16T17:55:00+05:30",  // AI 355 lands in Mumbai
   route: [
-    { code: "BOM", city: "Mumbai", jp: "ムンバイ" },
-    { code: "TYO", city: "Tokyo", jp: "東京", nights: 3 },
-    { code: "KYO", city: "Kyoto", jp: "京都", nights: 2 },
-    { code: "OSA", city: "Osaka", jp: "大阪", nights: 2 },
-    { code: "BOM", city: "Mumbai", jp: "ムンバイ" }
+    { code: "BOM", city: "Mumbai", note: "8 Jan", home: true },
+    { code: "TYO", city: "Tokyo", local: "東京", nights: 3 },
+    { code: "KYO", city: "Kyoto", local: "京都", nights: 2 },
+    { code: "OSA", city: "Osaka", local: "大阪", nights: 2 },
+    { code: "BOM", city: "Mumbai", note: "16 Jan", home: true }
   ],
   stats: [
     { n: "7N / 8D", label: "nights & days" },
@@ -32,15 +45,15 @@ window.TRIP = {
 
   cities: [
     {
-      id: "tokyo", name: "Tokyo", jp: "東京", nights: 3, dates: "9 – 12 Jan", img: "shibuya",
+      id: "tokyo", name: "Tokyo", local: "東京", nights: 3, dates: "9 – 12 Jan", img: "shibuya", day: 1,
       text: "A city of 37 million that somehow feels calm. Neon canyons and quiet shrine lanes, the world's busiest crossing and tiny eight-seat bars. Our base is Higashi-Nihombashi in old Edo's merchant quarter, one subway line away from Haneda, Asakusa and the Skytree."
     },
     {
-      id: "kyoto", name: "Kyoto", jp: "京都", nights: 2, dates: "12 – 14 Jan", img: "kiyomizu",
+      id: "kyoto", name: "Kyoto", local: "京都", nights: 2, dates: "12 – 14 Jan", img: "kiyomizu", day: 4,
       text: "Japan's capital for over a thousand years, with around 1,600 temples, 400 shrines, wooden machiya townhouses and the lantern-lit lanes of Gion. In January the crowds thin, the air is crisp, and if we're lucky we might catch the temples dusted with snow."
     },
     {
-      id: "osaka", name: "Osaka", jp: "大阪", nights: 2, dates: "14 – 16 Jan", img: "dotonbori",
+      id: "osaka", name: "Osaka", local: "大阪", nights: 2, dates: "14 – 16 Jan", img: "dotonbori", day: 6,
       text: "Japan's kitchen, loud, warm and proudly unpretentious. Locals call the spirit kuidaore, \"eat until you drop\": takoyaki, okonomiyaki and kushikatsu under the neon of Dōtonbori, then the great castle of the man who unified Japan."
     }
   ],
@@ -88,7 +101,7 @@ window.TRIP = {
   /* ----------------------------------------------------------------- HOTELS */
   hotels: [
     {
-      id: "tokyo", city: "Tokyo", jp: "東京", name: "APA Hotel Higashi Nihombashi Ekimae", stars: 3, nights: 3,
+      id: "tokyo", city: "Tokyo", local: "東京", name: "APA Hotel Higashi Nihombashi Ekimae", stars: 3, nights: 3,
       img: "nihonbashi",
       checkIn:  { time: "15:00", date: "Sat, 09 Jan 2027" },
       checkOut: { time: "10:00", date: "Tue, 12 Jan 2027" },
@@ -102,7 +115,7 @@ window.TRIP = {
       about: "A compact, modern APA business hotel right on top of a subway station: small rooms (it's Tokyo!) but spotless, with a big breakfast buffet. Nihombashi was the starting point of all of Edo's great highways; nearby Ningyocho still has old-Tokyo shops selling rice crackers and taiyaki."
     },
     {
-      id: "kyoto", city: "Kyoto", jp: "京都", name: "Kyoto Universal Hotel Karasuma", stars: 3, nights: 2,
+      id: "kyoto", city: "Kyoto", local: "京都", name: "Kyoto Universal Hotel Karasuma", stars: 3, nights: 2,
       img: "kyoto-station",
       checkIn:  { time: "16:00", date: "Tue, 12 Jan 2027" },
       checkOut: { time: "10:00", date: "Thu, 14 Jan 2027" },
@@ -117,7 +130,7 @@ window.TRIP = {
       about: "A simple, well-placed hotel just south of Kyoto Station, which is handy because the Shinkansen drops us there and the trains to Fushimi Inari, Arashiyama and Osaka all leave from it. Half board means one dinner (or lunch) a day is already taken care of."
     },
     {
-      id: "osaka", city: "Osaka", jp: "大阪", name: "Ibis budget Osaka Umeda", stars: 3, nights: 2,
+      id: "osaka", city: "Osaka", local: "大阪", name: "Ibis budget Osaka Umeda", stars: 3, nights: 2,
       img: "umeda",
       checkIn:  { time: "15:00", date: "Thu, 14 Jan 2027" },
       checkOut: { time: "11:00", date: "Sat, 16 Jan 2027" },
@@ -136,7 +149,7 @@ window.TRIP = {
   /* ------------------------------------------------------------ EXPERIENCES */
   experiences: [
     {
-      id: "disney", name: "Tokyo Disneyland", jp: "東京ディズニーランド", day: 2, date: "Sun, 10 Jan 2027", city: "Tokyo",
+      id: "disney", name: "Tokyo Disneyland", local: "東京ディズニーランド", day: 2, date: "Sun, 10 Jan 2027", city: "Tokyo",
       img: "disneyland", plan: "Disneyland Ticket Only · 2 Adults",
       includes: ["Disneyland ticket"], excludes: ["Anything not mentioned in the inclusions"],
       redeem: ["Show either a printed or a mobile voucher.", "Valid only on the date (and time) printed on the voucher."],
@@ -151,7 +164,7 @@ window.TRIP = {
       link: "https://www.tokyodisneyresort.jp/en/tdl/"
     },
     {
-      id: "skytree", name: "Tokyo Skytree · Tembo Deck (350 m)", jp: "東京スカイツリー", day: 3, date: "Mon, 11 Jan 2027", city: "Tokyo",
+      id: "skytree", name: "Tokyo Skytree · Tembo Deck (350 m)", local: "東京スカイツリー", day: 3, date: "Mon, 11 Jan 2027", city: "Tokyo",
       img: "skytree", plan: "Tokyo Skytree (350 m) · 2 Adults",
       includes: ["Tokyo Skytree entry tickets (Tembo Deck, 350 m)"], excludes: ["Anything not mentioned in the inclusions"],
       redeem: ["Show either a printed or a mobile voucher.", "Valid only on the date (and time) printed on the voucher."],
@@ -166,7 +179,7 @@ window.TRIP = {
       link: "https://www.tokyo-skytree.jp/en/"
     },
     {
-      id: "shinkansen", name: "Bullet Train · Tokyo → Kyoto", jp: "新幹線", day: 4, date: "Tue, 12 Jan 2027", city: "Tokyo → Kyoto",
+      id: "shinkansen", name: "Bullet Train · Tokyo → Kyoto", local: "新幹線", day: 4, date: "Tue, 12 Jan 2027", city: "Tokyo → Kyoto",
       img: "shinkansen", plan: "One-way bullet train · Tokyo Station → Kyoto Station · Time slot 12:00 PM – 02:00 PM · 2 Adults",
       includes: ["Bullet train ticket"], excludes: ["Anything not mentioned in the inclusions"],
       redeem: ["Show either a printed or a mobile voucher.", "Valid only on the date and time slot printed on the voucher."],
@@ -181,7 +194,7 @@ window.TRIP = {
       link: "https://global.jr-central.co.jp/en/"
     },
     {
-      id: "castle", name: "Osaka Castle", jp: "大阪城", day: 7, date: "Fri, 15 Jan 2027", city: "Osaka",
+      id: "castle", name: "Osaka Castle", local: "大阪城", day: 7, date: "Fri, 15 Jan 2027", city: "Osaka",
       img: "osaka-castle", plan: "Osaka Castle · 2 Adults",
       includes: ["Osaka Castle ticket"], excludes: ["Transfers"],
       redeem: ["Show either a printed or a mobile voucher.", "Valid only on the date printed on the voucher."],
@@ -202,7 +215,7 @@ window.TRIP = {
      booked: true marks things confirmed in the MakeMyTrip booking. */
   days: [
     {
-      n: 0, date: "2027-01-08", label: "Fri, 08 Jan", city: "Mumbai → Tokyo", kanji: "出発", romaji: "shuppatsu · departure",
+      n: 0, date: "2027-01-08", label: "Fri, 08 Jan", city: "Mumbai → Tokyo", glyph: "出発", glyphNote: "shuppatsu · departure",
       title: "Ittekimasu! We're off", img: "bom",
       summary: "The adventure begins with an overnight Air India flight from Mumbai to Tokyo, landing at Haneda just before sunrise.",
       events: [
@@ -215,7 +228,7 @@ window.TRIP = {
       ]
     },
     {
-      n: 1, date: "2027-01-09", label: "Sat, 09 Jan", city: "Tokyo", kanji: "東京", romaji: "tōkyō",
+      n: 1, date: "2027-01-09", label: "Sat, 09 Jan", city: "Tokyo", glyph: "東京", glyphNote: "tōkyō",
       title: "Konnichiwa, Tokyo", img: "nihonbashi",
       summary: "We land before dawn. Drop the bags at the hotel, find a warm breakfast and ease into the city. Hotel check-in is at 15:00, so nap first, explore later.",
       events: [
@@ -232,7 +245,7 @@ window.TRIP = {
       ]
     },
     {
-      n: 2, date: "2027-01-10", label: "Sun, 10 Jan", city: "Tokyo", kanji: "夢", romaji: "yume · dream",
+      n: 2, date: "2027-01-10", label: "Sun, 10 Jan", city: "Tokyo", glyph: "夢", glyphNote: "yume · dream",
       title: "A day at Tokyo Disneyland", img: "disneyland",
       summary: "The whole day at the Magic Kingdom of the East. Seven themed lands, Cinderella Castle and a glowing evening parade.",
       events: [
@@ -246,7 +259,7 @@ window.TRIP = {
       ]
     },
     {
-      n: 3, date: "2027-01-11", label: "Mon, 11 Jan", city: "Tokyo", kanji: "空", romaji: "sora · sky",
+      n: 3, date: "2027-01-11", label: "Mon, 11 Jan", city: "Tokyo", glyph: "空", glyphNote: "sora · sky",
       title: "Old Asakusa & the Skytree", img: "skytree",
       summary: "Coming of Age Day, a national holiday. Morning among the lanterns of Tokyo's oldest temple, then up 350 m for sunset over the whole city.",
       events: [
@@ -262,7 +275,7 @@ window.TRIP = {
       ]
     },
     {
-      n: 4, date: "2027-01-12", label: "Tue, 12 Jan", city: "Tokyo → Kyoto", kanji: "京都", romaji: "kyōto",
+      n: 4, date: "2027-01-12", label: "Tue, 12 Jan", city: "Tokyo → Kyoto", glyph: "京都", glyphNote: "kyōto",
       title: "Bullet train to the ancient capital", img: "shinkansen",
       summary: "Sayonara Tokyo. At ~285 km/h past Mount Fuji, we trade neon for temples and arrive in Kyoto by mid-afternoon.",
       events: [
@@ -279,7 +292,7 @@ window.TRIP = {
       ]
     },
     {
-      n: 5, date: "2027-01-13", label: "Wed, 13 Jan", city: "Kyoto", kanji: "古都", romaji: "koto · ancient capital",
+      n: 5, date: "2027-01-13", label: "Wed, 13 Jan", city: "Kyoto", glyph: "古都", glyphNote: "koto · ancient capital",
       title: "Kyoto, a day at leisure", img: "fushimi",
       summary: "Nothing booked: the whole day is ours. Two routes that flow well (pick one, or mix):",
       events: [
@@ -295,7 +308,7 @@ window.TRIP = {
       ]
     },
     {
-      n: 6, date: "2027-01-14", label: "Thu, 14 Jan", city: "Kyoto → Osaka", kanji: "大阪", romaji: "ōsaka",
+      n: 6, date: "2027-01-14", label: "Thu, 14 Jan", city: "Kyoto → Osaka", glyph: "大阪", glyphNote: "ōsaka",
       title: "On to Osaka", img: "umeda",
       summary: "A slow last morning in Kyoto, then a short train to Osaka, the city that lives to eat.",
       events: [
@@ -312,7 +325,7 @@ window.TRIP = {
       ]
     },
     {
-      n: 7, date: "2027-01-15", label: "Fri, 15 Jan", city: "Osaka", kanji: "城", romaji: "shiro · castle",
+      n: 7, date: "2027-01-15", label: "Fri, 15 Jan", city: "Osaka", glyph: "城", glyphNote: "shiro · castle",
       title: "Osaka Castle & a farewell feast", img: "osaka-castle",
       summary: "Samurai history in the morning, Osaka's best street food at night. Then early to bed: tomorrow starts before dawn.",
       events: [
@@ -329,7 +342,7 @@ window.TRIP = {
       ]
     },
     {
-      n: 8, date: "2027-01-16", label: "Sat, 16 Jan", city: "Osaka → Kobe → Tokyo → Mumbai", kanji: "帰国", romaji: "kikoku · homecoming",
+      n: 8, date: "2027-01-16", label: "Sat, 16 Jan", city: "Osaka → Kobe → Tokyo → Mumbai", glyph: "帰国", glyphNote: "kikoku · homecoming",
       title: "Okaeri, the long way home", img: "kobe-airport",
       summary: "An early start: a domestic hop from Kobe to Haneda, then the Air India flight home, landing in Mumbai the same evening.",
       events: [
@@ -351,86 +364,86 @@ window.TRIP = {
   /* ------------------------------------------- IDEAS (not booked, optional) */
   ideas: {
     ningyocho: {
-      name: "Ningyocho & Nihonbashi", jp: "人形町・日本橋", img: "nihonbashi", near: "10 min walk from the hotel",
+      name: "Ningyocho & Nihonbashi", local: "人形町・日本橋", img: "nihonbashi", near: "10 min walk from the hotel",
       text: "Old-Tokyo streets around our hotel: Amazake Yokocho's family-run shops, taiyaki stalls and Nihonbashi, the 1911 stone bridge that is still Japan's \"kilometre zero\" for every national road."
     },
     shibuya: {
-      name: "Shibuya Crossing", jp: "渋谷スクランブル交差点", img: "shibuya", near: "~30 min by subway",
+      name: "Shibuya Crossing", local: "渋谷スクランブル交差点", img: "shibuya", near: "~30 min by subway",
       text: "Up to 3,000 people cross at once when the lights change. Watch it from above at Shibuya Sky's open-air rooftop, then say hi to the Hachikō statue."
     },
     sensoji: {
-      name: "Sensō-ji, Asakusa", jp: "浅草寺", img: "sensoji", near: "7 min on the Asakusa Line",
+      name: "Sensō-ji, Asakusa", local: "浅草寺", img: "sensoji", near: "7 min on the Asakusa Line",
       text: "Tokyo's oldest temple, founded in 628 after two fishermen netted a statue of Kannon from the Sumida River. Walk under the giant red lantern of Kaminarimon, snack along Nakamise-dori, and draw an omikuji fortune. Grounds open 24 h; quietest early morning."
     },
     kyotostation: {
-      name: "Kyoto Station & Tower", jp: "京都駅・京都タワー", img: "kyoto-station", near: "~10 min walk from the hotel",
+      name: "Kyoto Station & Tower", local: "京都駅・京都タワー", img: "kyoto-station", near: "~10 min walk from the hotel",
       text: "Hiroshi Hara's futuristic 1997 station is a sight in itself: ride the escalators up the 171-step grand staircase (lit up after dark) to the free Skyway and rooftop garden."
     },
     gion: {
-      name: "Gion & Hanamikoji", jp: "祇園", img: "gion", near: "~15 min by bus or taxi",
+      name: "Gion & Hanamikoji", local: "祇園", img: "gion", near: "~15 min by bus or taxi",
       text: "Kyoto's geisha district of wooden teahouses and lantern-lit lanes along the Shirakawa canal. At dusk you may glimpse a geiko or maiko hurrying to an appointment. Please don't stop or photograph them, and respect the signs: some private lanes are closed to visitors."
     },
     fushimi: {
-      name: "Fushimi Inari-taisha", jp: "伏見稲荷大社", img: "fushimi", near: "JR Nara Line, 2 stops from Kyoto Station",
+      name: "Fushimi Inari-taisha", local: "伏見稲荷大社", img: "fushimi", near: "JR Nara Line, 2 stops from Kyoto Station",
       text: "The head shrine of Inari, god of rice and prosperity, famous for thousands of vermilion torii gates, each donated by a business, tunnelling up sacred Mount Inari (233 m). Fox statues guard the paths. The full loop takes 2–3 h; even 30 min in is beautiful. Open 24 h, free."
     },
     kiyomizu: {
-      name: "Kiyomizu-dera", jp: "清水寺", img: "kiyomizu", near: "~15 min by bus/taxi from the hotel",
+      name: "Kiyomizu-dera", local: "清水寺", img: "kiyomizu", near: "~15 min by bus/taxi from the hotel",
       text: "Founded in 778, this UNESCO-listed temple's great wooden stage juts out 13 m over the hillside, built without a single nail. Below, the Otowa waterfall splits into three streams for longevity, love and success. Choose one: drinking from all three is considered greedy!"
     },
     yasaka: {
-      name: "Yasaka Pagoda & Sannenzaka", jp: "八坂の塔・三年坂", img: "hero", near: "Walk down from Kiyomizu-dera",
+      name: "Yasaka Pagoda & Sannenzaka", local: "八坂の塔・三年坂", img: "hero", near: "Walk down from Kiyomizu-dera",
       text: "The stone-paved lanes of Sannenzaka and Ninenzaka wind past teahouses and pottery shops to the five-storey Yasaka Pagoda, the most photographed view in Kyoto. Legend says tripping on Sannenzaka brings three years of bad luck, so watch your step."
     },
     bamboo: {
-      name: "Arashiyama Bamboo Grove", jp: "竹林の小径", img: "bamboo", near: "JR Sagano Line ~15 min to Saga-Arashiyama",
+      name: "Arashiyama Bamboo Grove", local: "竹林の小径", img: "bamboo", near: "JR Sagano Line ~15 min to Saga-Arashiyama",
       text: "A path through towering green bamboo that creaks and whispers in the wind. Pair it with Tenryū-ji's UNESCO Zen garden and the Togetsukyō 'moon-crossing' bridge. Come before 08:30 for the quiet version."
     },
     kinkakuji: {
-      name: "Kinkaku-ji, the Golden Pavilion", jp: "金閣寺", img: "kinkakuji", near: "~40 min by bus from Kyoto Station",
+      name: "Kinkaku-ji, the Golden Pavilion", local: "金閣寺", img: "kinkakuji", near: "~40 min by bus from Kyoto Station",
       text: "A Zen temple whose upper two floors are covered in pure gold leaf, mirrored in the still Kyōko-chi pond. Built in 1397 as a shogun's retirement villa; the current pavilion is a faithful 1955 rebuild. After snowfall it's breathtaking."
     },
     nishiki: {
-      name: "Nishiki Market", jp: "錦市場", img: "nishiki", near: "Karasuma Line to Shijō, 5 min walk",
+      name: "Nishiki Market", local: "錦市場", img: "nishiki", near: "Karasuma Line to Shijō, 5 min walk",
       text: "\"Kyoto's Kitchen\": a narrow 400 m covered street of 100+ stalls selling pickles, tamagoyaki, tofu doughnuts, matcha sweets and grilled seafood skewers. Local etiquette: eat at the stall, not while walking. Most shops wind down by 17:00–18:00."
     },
     nakazakicho: {
-      name: "Nakazakicho", jp: "中崎町", img: "umeda", near: "Right by our Osaka hotel",
+      name: "Nakazakicho", local: "中崎町", img: "umeda", near: "Right by our Osaka hotel",
       text: "A pocket of old Osaka that survived the war: tiny lanes of pre-war wooden houses now full of indie cafés, vintage clothing and craft shops. Perfect for a slow coffee on arrival day."
     },
     umeda: {
-      name: "Umeda Sky Building", jp: "梅田スカイビル", img: "umeda", near: "~15 min walk from the hotel",
+      name: "Umeda Sky Building", local: "梅田スカイビル", img: "umeda", near: "~15 min walk from the hotel",
       text: "Two 40-storey towers joined at the top by the Floating Garden Observatory, an open-air rooftop ring 173 m up. Ride the glass escalator across the void, catch the sunset, then explore the retro Showa-era food alley in the basement."
     },
     dotonbori: {
-      name: "Dōtonbori", jp: "道頓堀", img: "dotonbori", near: "Midōsuji Line, Umeda → Namba ~8 min",
+      name: "Dōtonbori", local: "道頓堀", img: "dotonbori", near: "Midōsuji Line, Umeda → Namba ~8 min",
       text: "Osaka's neon heart along the canal: the Glico Running Man, giant mechanical crabs and puffer fish, and street food everywhere. Eat takoyaki, okonomiyaki and kushikatsu (no double-dipping in the sauce!)."
     }
   },
 
   /* --------------------------------------------------------------- THE MAP */
   places: [
-    { id: "hnd", name: "Haneda Airport (HND)", type: "air", lat: 35.5494, lng: 139.7798 },
-    { id: "ukb", name: "Kobe Airport (UKB)", type: "air", lat: 34.6328, lng: 135.2239 },
-    { id: "h-tokyo", name: "APA Hotel Higashi Nihombashi Ekimae", type: "hotel", lat: 35.6922, lng: 139.7852 },
-    { id: "h-kyoto", name: "Kyoto Universal Hotel Karasuma (approx.)", type: "hotel", lat: 34.9790, lng: 135.7597 },
-    { id: "h-osaka", name: "Ibis budget Osaka Umeda", type: "hotel", lat: 34.70548, lng: 135.50404 },
-    { id: "disney", name: "Tokyo Disneyland", type: "booked", lat: 35.6328, lng: 139.8806 },
-    { id: "skytree", name: "Tokyo Skytree", type: "booked", lat: 35.7101, lng: 139.8107 },
-    { id: "tokyo-st", name: "Tokyo Station (Shinkansen)", type: "booked", lat: 35.6812, lng: 139.7669 },
-    { id: "kyoto-st", name: "Kyoto Station", type: "booked", lat: 34.9856, lng: 135.7586 },
-    { id: "castle", name: "Osaka Castle", type: "booked", lat: 34.6872, lng: 135.5258 },
-    { id: "sensoji", name: "Sensō-ji", type: "idea", lat: 35.7147, lng: 139.7968 },
-    { id: "shibuya", name: "Shibuya Crossing", type: "idea", lat: 35.6595, lng: 139.7006 },
-    { id: "fushimi", name: "Fushimi Inari-taisha", type: "idea", lat: 34.9672, lng: 135.7728 },
-    { id: "kiyomizu", name: "Kiyomizu-dera", type: "idea", lat: 34.9950, lng: 135.7850 },
-    { id: "yasaka", name: "Yasaka Pagoda", type: "idea", lat: 34.99855, lng: 135.77925 },
-    { id: "gion", name: "Gion", type: "idea", lat: 35.0035, lng: 135.7751 },
-    { id: "kinkakuji", name: "Kinkaku-ji", type: "idea", lat: 35.0395, lng: 135.7285 },
-    { id: "bamboo", name: "Arashiyama Bamboo Grove", type: "idea", lat: 35.0170, lng: 135.6713 },
-    { id: "nishiki", name: "Nishiki Market", type: "idea", lat: 35.0050, lng: 135.7661 },
-    { id: "umeda", name: "Umeda Sky Building", type: "idea", lat: 34.7053, lng: 135.4897 },
-    { id: "dotonbori", name: "Dōtonbori", type: "idea", lat: 34.6687, lng: 135.5013 }
+    { id: "hnd", name: "Haneda Airport (HND)", type: "air", lat: 35.5494, lng: 139.7798, region: "tokyo" },
+    { id: "ukb", name: "Kobe Airport (UKB)", type: "air", lat: 34.6328, lng: 135.2239, region: "osaka" },
+    { id: "h-tokyo", name: "APA Hotel Higashi Nihombashi Ekimae", type: "hotel", lat: 35.6922, lng: 139.7852, region: "tokyo" },
+    { id: "h-kyoto", name: "Kyoto Universal Hotel Karasuma (approx.)", type: "hotel", lat: 34.9790, lng: 135.7597, region: "kyoto" },
+    { id: "h-osaka", name: "Ibis budget Osaka Umeda", type: "hotel", lat: 34.70548, lng: 135.50404, region: "osaka" },
+    { id: "disney", name: "Tokyo Disneyland", type: "booked", lat: 35.6328, lng: 139.8806, region: "tokyo" },
+    { id: "skytree", name: "Tokyo Skytree", type: "booked", lat: 35.7101, lng: 139.8107, region: "tokyo" },
+    { id: "tokyo-st", name: "Tokyo Station (Shinkansen)", type: "booked", lat: 35.6812, lng: 139.7669, region: "tokyo" },
+    { id: "kyoto-st", name: "Kyoto Station", type: "booked", lat: 34.9856, lng: 135.7586, region: "kyoto" },
+    { id: "castle", name: "Osaka Castle", type: "booked", lat: 34.6872, lng: 135.5258, region: "osaka" },
+    { id: "sensoji", name: "Sensō-ji", type: "idea", lat: 35.7147, lng: 139.7968, region: "tokyo" },
+    { id: "shibuya", name: "Shibuya Crossing", type: "idea", lat: 35.6595, lng: 139.7006, region: "tokyo" },
+    { id: "fushimi", name: "Fushimi Inari-taisha", type: "idea", lat: 34.9672, lng: 135.7728, region: "kyoto" },
+    { id: "kiyomizu", name: "Kiyomizu-dera", type: "idea", lat: 34.9950, lng: 135.7850, region: "kyoto" },
+    { id: "yasaka", name: "Yasaka Pagoda", type: "idea", lat: 34.99855, lng: 135.77925, region: "kyoto" },
+    { id: "gion", name: "Gion", type: "idea", lat: 35.0035, lng: 135.7751, region: "kyoto" },
+    { id: "kinkakuji", name: "Kinkaku-ji", type: "idea", lat: 35.0395, lng: 135.7285, region: "kyoto" },
+    { id: "bamboo", name: "Arashiyama Bamboo Grove", type: "idea", lat: 35.0170, lng: 135.6713, region: "kyoto" },
+    { id: "nishiki", name: "Nishiki Market", type: "idea", lat: 35.0050, lng: 135.7661, region: "kyoto" },
+    { id: "umeda", name: "Umeda Sky Building", type: "idea", lat: 34.7053, lng: 135.4897, region: "osaka" },
+    { id: "dotonbori", name: "Dōtonbori", type: "idea", lat: 34.6687, lng: 135.5013, region: "osaka" }
   ],
   journeyLine: [[35.5494, 139.7798], [35.6922, 139.7852], [35.6812, 139.7669], [34.9856, 135.7586], [34.70548, 135.50404], [34.6328, 135.2239], [35.5494, 139.7798]],
 
@@ -456,14 +469,14 @@ window.TRIP = {
     { k: "Etiquette", v: "Quiet on trains · shoes off when asked · no eating while walking" }
   ],
   phrases: [
-    { jp: "こんにちは", ro: "Konnichiwa", en: "Hello" },
-    { jp: "ありがとうございます", ro: "Arigatō gozaimasu", en: "Thank you (very much)" },
-    { jp: "すみません", ro: "Sumimasen", en: "Excuse me / sorry" },
-    { jp: "これをください", ro: "Kore o kudasai", en: "This one, please" },
-    { jp: "いくらですか", ro: "Ikura desu ka?", en: "How much is it?" },
-    { jp: "ベジタリアンです", ro: "Bejitarian desu", en: "I'm vegetarian" },
-    { jp: "トイレはどこですか", ro: "Toire wa doko desu ka?", en: "Where is the toilet?" },
-    { jp: "おいしい！", ro: "Oishii!", en: "Delicious!" }
+    { local: "こんにちは", ro: "Konnichiwa", en: "Hello" },
+    { local: "ありがとうございます", ro: "Arigatō gozaimasu", en: "Thank you (very much)" },
+    { local: "すみません", ro: "Sumimasen", en: "Excuse me / sorry" },
+    { local: "これをください", ro: "Kore o kudasai", en: "This one, please" },
+    { local: "いくらですか", ro: "Ikura desu ka?", en: "How much is it?" },
+    { local: "ベジタリアンです", ro: "Bejitarian desu", en: "I'm vegetarian" },
+    { local: "トイレはどこですか", ro: "Toire wa doko desu ka?", en: "Where is the toilet?" },
+    { local: "おいしい！", ro: "Oishii!", en: "Delicious!" }
   ],
 
   /* ------------------------------------------------------------ CHECKLIST */
