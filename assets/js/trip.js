@@ -11,7 +11,6 @@
   const LS = { checks: `${T.slug}:checklist`, pass: `${T.slug}:vault` };
   const pad = (n) => String(n).padStart(2, "0");
   const tel = (p) => p.replace(/[^\d+]/g, "");
-  const hash = (s) => { let h = 0; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h.toString(16).slice(0, 7).padStart(7, "0"); };
 
   /* Icons: paths from Lucide (ISC licence) */
   const P = {
@@ -119,7 +118,6 @@
       return `
       <article class="day ${cls}" id="day-${d.n}">
         <div class="day-meta">
-          <div class="hash">commit <b>${hash(d.date + d.title)}</b></div>
           <div class="num"><small>day</small>${pad(d.n)}</div>
           <div class="date">${esc(d.label)}</div>
           <div class="city">${esc(d.city)}</div>

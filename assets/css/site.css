@@ -207,10 +207,8 @@ section { position: relative; padding: 84px 0; }
 .days::before { content: ""; position: absolute; left: 11px; top: 14px; bottom: 14px; width: 2px; background: linear-gradient(180deg, var(--accent), var(--violet) 50%, var(--cyan)); opacity: .35; border-radius: 2px; }
 .day { display: grid; grid-template-columns: 180px 1fr; gap: 26px; align-items: start; }
 .day-meta { position: sticky; top: calc(var(--nav-h) + 20px); padding-left: 38px; }
-.day-meta::before { content: ""; position: absolute; left: 3px; top: 8px; width: 18px; height: 18px; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); box-shadow: 0 0 0 4px var(--bg), 0 0 18px color-mix(in srgb, var(--accent) 60%, transparent); }
-.day-meta .hash { font: .72rem var(--mono); color: var(--muted); }
-.day-meta .hash b { color: var(--amber); font-weight: 500; }
-.day-meta .num { font: 800 3.4rem/1 var(--mono); letter-spacing: -.05em; margin: 4px 0 6px; color: #fff; }
+.day-meta::before { content: ""; position: absolute; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); box-shadow: 0 0 0 4px var(--bg), 0 0 18px color-mix(in srgb, var(--accent) 60%, transparent); top: 18px; }
+.day-meta .num { font: 800 3.4rem/1 var(--mono); letter-spacing: -.05em; margin: 0 0 6px; color: #fff; }
 .day-meta .num small { font-size: .9rem; color: var(--muted); letter-spacing: 0; margin-right: 6px; font-weight: 500; }
 .day-meta .date { font: 600 .88rem var(--mono); }
 .day-meta .city { font-size: .84rem; color: var(--text-2); line-height: 1.35; margin-top: 2px; }
@@ -518,9 +516,8 @@ footer details summary { cursor: pointer; font: 600 .8rem var(--mono); color: va
   .home-stats { grid-template-columns: repeat(2, 1fr); }
   .days::before { left: 9px; }
   .day { grid-template-columns: 1fr; gap: 12px; }
-  .day-meta { position: static; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding-left: 34px; }
-  .day-meta::before { left: 1px; top: 6px; }
-  .day-meta .hash { width: 100%; }
+  .day-meta { position: relative; top: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding-left: 34px; }
+  .day-meta::before { left: 1px; top: 12px; }
   .day-meta .num { font-size: 2.4rem; margin: 0; }
   .day-meta .gl { display: none; }
   .day-meta .city { width: 100%; margin: 0; }
