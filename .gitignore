@@ -1,0 +1,5 @@
+# Never publish: plaintext booking references, PDFs, local notes
+private/
+*.pdf
+.DS_Store
+node_modules/
