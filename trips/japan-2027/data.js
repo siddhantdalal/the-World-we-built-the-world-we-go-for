@@ -220,7 +220,9 @@ window.TRIP = {
 
   /* ------------------------------------------------------------------- DAYS */
   /* type: flight | train | hotel | ticket | walk | food | note | alert
-     booked: true marks things confirmed in the MakeMyTrip booking. */
+     booked: true marks things confirmed in the MakeMyTrip booking.
+     book: { name, how, link?, optional? } marks things we still have to reserve
+     ourselves; once we have, add booked: "us" and it shows as booked by us. */
   days: [
     {
       n: 0, date: "2027-01-08", label: "Fri, 08 Jan", city: "Mumbai → Tokyo", glyph: "出発", glyphNote: "shuppatsu · departure",
@@ -249,7 +251,8 @@ window.TRIP = {
         { time: "12:00", type: "food", text: "Lunch in Asakusa: tempura, soba or monjayaki." },
         { time: "13:30", type: "walk", text: "Back towards the hotel: coffee and taiyaki around Ningyocho until check-in." },
         { time: "15:00", type: "hotel", text: "Check in · 3 nights · Double room, non-smoking · breakfast included. Nap!", booked: true, ref: "tokyo" },
-        { time: "Evening", type: "walk", text: "Shibuya Crossing & Shibuya Sky at night, or an easy local dinner around Ningyocho." }
+        { time: "Evening", type: "walk", text: "Shibuya Crossing & Shibuya Sky at night, or an easy local dinner around Ningyocho.",
+          book: { name: "Shibuya Sky rooftop, Sat 9 Jan evening", how: "Only if we want the rooftop: timed tickets on Shibuya Sky's own website, released 2 weeks ahead at midnight Japan time (around 26 Dec). ¥3,400 each online for slots after 15:00.", optional: true } }
       ],
       ideas: ["sensoji", "ningyocho", "shibuya"],
       tips: [
@@ -278,13 +281,15 @@ window.TRIP = {
       summary: "Coming of Age Day, a national holiday. A day trip to the foot of Mount Fuji: the red Chūreitō pagoda, hōtō noodles by Lake Kawaguchi and a ropeway ride up for the big view. Then back to Tokyo to see the whole city lit up from 350 m.",
       events: [
         { time: "08:45", type: "train", text: "Leave the hotel. Walk underground to Bakuro-yokoyama (linked to Higashi-nihombashi), then Toei Shinjuku Line straight to Shinjuku (~17 min, no change). Allow ~10 min to walk to the JR platforms." },
-        { time: "09:30", type: "train", text: "Fuji Excursion 11 · Shinjuku → Shimoyoshida, arrive 11:14 · all seats reserved · ¥4,010 each." },
+        { time: "09:30", type: "train", text: "Fuji Excursion 11 · Shinjuku → Shimoyoshida, arrive 11:14 · all seats reserved · ¥4,010 each.",
+          book: { name: "Fuji Excursion 11 · Shinjuku 09:30 → Shimoyoshida", how: "JR East's Eki-net. Seats for 11 Jan have been on sale since 11 Dec and holiday trains sell out. Sold out? Kaiji express to Ōtsuki + Fujikyu train, or the 09:20 bus from Tokyo Station." } },
         { time: "11:15", type: "walk", text: "Follow the signs from Shimoyoshida Station to Arakurayama Sengen Park, then 398 steps up to the Chūreitō Pagoda deck: the five-storey pagoda with Fuji right behind it (~30 min station to deck)." },
         { time: "12:45", type: "train", text: "Fujikyu Line, Shimoyoshida → Kawaguchiko (~15 min, ¥310, Suica works). Trains every 20–30 min; the express ones cost ¥400 extra." },
         { time: "13:15", type: "food", text: "Lunch: hōtō, Yamanashi's thick noodles simmered in miso with pumpkin, at Hōtō Fudō across from Kawaguchiko Station (~11:00–19:00)." },
         { time: "14:15", type: "walk", text: "Walk ~15 min to the Mt. Fuji Panoramic Ropeway, then 3 min up Mt. Tenjō (1,075 m): Fuji above the lake, a rabbit shrine and a tea house. ¥1,200 return." },
         { time: "15:45", type: "walk", text: "Ride down and wander the lakeshore back to the station as the light turns gold." },
-        { time: "16:48", type: "train", text: "Fuji Excursion 44 · Kawaguchiko → Shinjuku, arrive 18:46 · ¥4,200 each. (Earlier option: No. 78 at 16:12, arrives 18:29.)" },
+        { time: "16:48", type: "train", text: "Fuji Excursion 44 · Kawaguchiko → Shinjuku, arrive 18:46 · ¥4,200 each. (Earlier option: No. 78 at 16:12, arrives 18:29.)",
+          book: { name: "Fuji Excursion 44 · Kawaguchiko 16:48 → Shinjuku", how: "Eki-net, in the same go as the morning train. If it's full, No. 78 at 16:12. Come back by train, not bus: holiday traffic." } },
         { time: "18:50", type: "train", text: "Toei Shinjuku Line → Bakuro-yokoyama, walk across to Higashi-nihombashi, Asakusa Line → Oshiage (~40 min). Easy to drop the day bags at the hotel on the way." },
         { time: "19:30", type: "ticket", text: "Tokyo Skytree, Tembo Deck at 350 m: Tokyo glittering in every direction. Last entry 21:00.", booked: true, ref: "skytree" },
         { time: "20:45", type: "food", text: "Dinner and souvenirs at Tokyo Solamachi (restaurant floors open till 23:00), then ~10 min straight back to the hotel." }
@@ -330,7 +335,8 @@ window.TRIP = {
         { time: "09:20", type: "train", text: "JR Sagano Line → Saga-Arashiyama (~12–16 min, ¥240, every 10–15 min), then a 10 min walk to the bamboo grove." },
         { time: "09:45", type: "walk", text: "Arashiyama Bamboo Grove: walk the path up towards Ōkōchi Sansō and back (~30 min). Morning is the time: soft light through the stalks, before the big crowds of late morning. Free, open 24 h." },
         { time: "10:20", type: "walk", text: "Tenryū-ji through its north gate, right on the bamboo path: Sōgen-chi, a 700-year-old pond garden that borrows the hills behind it (garden ¥500, opens 08:30)." },
-        { time: "11:15", type: "food", text: "Lunch at Shigetsu inside Tenryū-ji: shōjin ryōri, the monks' fully vegetarian Zen cuisine (Yuki set ¥3,800 each, book at least 2 days ahead; 11:00–14:00)." },
+        { time: "11:15", type: "food", text: "Lunch at Shigetsu inside Tenryū-ji: shōjin ryōri, the monks' fully vegetarian Zen cuisine (Yuki set ¥3,800 each; 11:00–14:00).",
+          book: { name: "Shigetsu lunch at Tenryū-ji · Wed 13 Jan, 11:15 · Yuki set", how: "Reserve on Tenryū-ji's website at least 2 days ahead. Closed Thursdays.", link: "https://www.tenryuji.com/en/shigetsu/" } },
         { time: "12:15", type: "walk", text: "Out through the main gate and down to the Togetsukyō Bridge over the Katsura River." },
         { time: "12:40", type: "train", text: "Taxi to Kinkaku-ji (~25 min, ~¥3,500). By bus it's 45+ min with a change." },
         { time: "13:10", type: "walk", text: "Kinkaku-ji, the Golden Pavilion: in the midday sun the gold leaf blazes over the Kyōko-chi mirror pond (¥500, 09:00–17:00; the one-way path takes ~40 min)." },
@@ -418,7 +424,8 @@ window.TRIP = {
     },
     shibuya: {
       name: "Shibuya Crossing", local: "渋谷スクランブル交差点", img: "shibuya", near: "~30 min by subway",
-      text: "Up to 3,000 people cross at once when the lights change. Watch it from above at Shibuya Sky's open-air rooftop, then say hi to the Hachikō statue."
+      text: "Up to 3,000 people cross at once when the lights change. Watch it from above at Shibuya Sky's open-air rooftop, then say hi to the Hachikō statue.",
+      book: "Shibuya Sky needs a timed ticket, released 2 weeks ahead"
     },
     sensoji: {
       name: "Sensō-ji, Asakusa", local: "浅草寺", img: "sensoji", near: "7 min on the Asakusa Line",
@@ -570,8 +577,9 @@ window.TRIP = {
       { id: "passport", text: "Passports valid until at least 16 Jul 2027" },
       { id: "wc-ai356", text: "Web check-in: AI 356 Mumbai → Tokyo" },
       { id: "wc-return", text: "Web check-in: NH 412 Kobe → Haneda & AI 355 Haneda → Mumbai" },
-      { id: "fuji-trains", text: "Book Fuji Excursion seats for Mon 11 Jan: No. 11 Shinjuku 09:30 → Shimoyoshida, and No. 44 Kawaguchiko 16:48 → Shinjuku (Eki-net)" },
-      { id: "shigetsu", text: "Reserve Shigetsu (Tenryū-ji) vegetarian lunch for Wed 13 Jan, 11:15, Yuki set (at least 2 days ahead)" },
+      { id: "fuji-trains", book: true, text: "Book Fuji Excursion seats for Mon 11 Jan: No. 11 Shinjuku 09:30 → Shimoyoshida, and No. 44 Kawaguchiko 16:48 → Shinjuku (Eki-net)" },
+      { id: "shigetsu", book: true, text: "Reserve Shigetsu (Tenryū-ji) vegetarian lunch for Wed 13 Jan, 11:15, Yuki set (at least 2 days ahead)" },
+      { id: "shibuya-sky", book: true, text: "Optional: Shibuya Sky night tickets for Sat 9 Jan (released ~26 Dec, midnight Japan time)" },
       { id: "skytree-time", text: "Check the Skytree voucher has no fixed entry time (if it does, ask MakeMyTrip for an evening slot)" },
       { id: "vouchers", text: "Download vouchers on both phones + one printed set (Disneyland, Skytree, Shinkansen, Osaka Castle)" },
       { id: "insurance", text: "Save the ACKO travel-insurance policy (covers 08–16 Jan, Japan)" },

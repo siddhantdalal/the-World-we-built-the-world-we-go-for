@@ -35,6 +35,7 @@
     arrow: '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
     left: '<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>',
     down: '<path d="m6 9 6 6 6-6"/>',
+    cal: '<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M8 18h.01"/>',
     up: '<path d="m18 15-6-6-6 6"/>',
     chevL: '<path d="m15 18-6-6 6-6"/>',
     chevR: '<path d="m9 18 6-6-6-6"/>',
@@ -52,6 +53,10 @@
   const logoChip = () => PV
     ? `<span class="mmt-logo" title="Booked on ${esc(PV.name)}"><img src="${esc(PV.logo)}" alt="${esc(PV.name)}"></span>`
     : `<span class="tag booked">booked</span>`;
+  /* things we reserve ourselves (not in the package): book: {...} until done, then booked: "us" */
+  const toBook = (e) => e.book && e.booked !== "us";
+  const bookTag = (opt) => `<span class="tag book">${ic("cal")}book ahead${opt ? " · optional" : ""}</span>`;
+  const usTag = () => `<span class="tag booked">${ic("check")}booked by us</span>`;
   const KIND = { flight: "flight", train: "transit", hotel: "stay", ticket: "ticket", walk: "explore", food: "food", note: "note", alert: "todo" };
 
   /* ------------------------------------------------------------------ HERO */
@@ -131,7 +136,29 @@
     $("#legend").innerHTML = `
       <span>${mmtBadge()} part of our ${esc(PV.name)} booking</span>
       <span><span class="tag idea">${ic("idea")}idea</span> optional, not booked</span>
-      <span><span class="tag dim">no badge</span> our own plan, not booked</span>`;
+      <span>${bookTag()} not booked yet: we reserve it before we go</span>
+      ${T.days.some((d) => d.events.some((e) => e.booked === "us")) ? `<span>${usTag()} we booked it ourselves</span>` : ""}
+      <span><span class="tag dim">no badge</span> our own plan, nothing to book</span>`;
+  }
+
+  /* everything we still have to reserve ourselves, in one list */
+  function toBookList() {
+    const el = $("#tobook");
+    if (!el) return;
+    const rows = T.days.flatMap((d) => d.events.filter((e) => e.book).map((e) => ({ d, e })));
+    if (!rows.length) { el.remove(); return; }
+    const need = rows.filter(({ e }) => toBook(e) && !e.book.optional).length;
+    el.innerHTML = winBar("to-book.todo", need ? `<span class="tag book">${ic("cal")}${need} still to book</span>` : `<span class="tag booked">${ic("check")}all booked</span>`) + `
+      <div class="tb-lead">${ic("cal")}<span><b>Book these ourselves.</b> They are not in ${PV ? `our ${esc(PV.name)} booking` : "any booking yet"}, and some sell out.</span></div>
+      <ul class="tb-list">${rows.map(({ d, e }) => {
+        const done = e.booked === "us";
+        return `
+        <li class="tb ${done ? "done" : ""}">
+          <span class="tb-st">${done ? usTag() : bookTag(e.book.optional)}</span>
+          <div class="tb-b"><b>${esc(e.book.name)}</b>${done ? "" : `<p>${esc(e.book.how)}${e.book.link ? ` <a href="${esc(e.book.link)}" target="_blank" rel="noopener">booking page ↗</a>` : ""}</p>`}</div>
+          <a class="tb-day" href="#day-${d.n}">day ${pad(d.n)} · ${esc(d.label)}${ic("arrow")}</a>
+        </li>`;
+      }).join("")}</ul>`;
   }
 
   /* ------------------------------------------------------------------ DAYS */
@@ -144,12 +171,15 @@
       const evs = d.events.map((e) => `
         <li class="ev ${e.type === "alert" ? "alert" : ""}">
           <span class="ev-time">${esc(e.time)}</span>
-          <span class="ev-text"><span class="kind">[${KIND[e.type] || e.type}]</span>${esc(e.text)}${e.booked ? mmtBadge() : ""}</span>
+          <span class="ev-text"><span class="kind">[${KIND[e.type] || e.type}]</span>${esc(e.text)}${e.booked === true ? mmtBadge() : ""}${e.booked === "us" ? usTag() : toBook(e) ? bookTag(e.book.optional) : ""}${toBook(e) ? `<span class="ev-book">${ic("cal")}<span>${esc(e.book.how)}${e.book.link ? ` <a href="${esc(e.book.link)}" target="_blank" rel="noopener">booking page ↗</a>` : ""}</span></span>` : ""}</span>
         </li>`).join("");
       const ideas = (d.ideas || []).map((k) => T.ideas && T.ideas[k]).filter(Boolean);
-      const nb = d.events.filter((e) => e.booked).length;
+      const nb = d.events.filter((e) => e.booked === true).length;
+      const must = d.events.filter((e) => toBook(e) && !e.book.optional).length;
+      const opt = d.events.filter((e) => toBook(e) && e.book.optional).length;
       const next = T.days[i + 1];
       const peek = [`${d.events.length} stops`, nb ? `${nb} booked` : "", ideas.length ? `${ideas.length} ideas` : ""].filter(Boolean);
+      const bookPeek = must || opt ? `<span class="pk-book">${ic("cal")}${must ? `${must} to book ahead` : "optional booking"}</span>` : "";
       return `
       <article class="day ${cls}" id="day-${d.n}" data-n="${d.n}">
         <div class="day-meta" data-toggle>
@@ -166,7 +196,7 @@
             <div class="day-body">
               <h3>${esc(d.title)}</h3>
               <p class="summary">${esc(d.summary)}</p>
-              <div class="day-peek">${peek.map((x) => `<span>${esc(x)}</span>`).join("")}<span class="day-toggle"><span class="o">open the plan</span><span class="c">close</span>${ic("down")}</span></div>
+              <div class="day-peek">${peek.map((x) => `<span>${esc(x)}</span>`).join("")}${bookPeek}<span class="day-toggle"><span class="o">open the plan</span><span class="c">close</span>${ic("down")}</span></div>
             </div>
           </div>
           <div class="day-more" id="day-${d.n}-more" inert>
@@ -328,7 +358,7 @@
     <div class="idea">
       <img src="${img(i.img)}" alt="${esc(i.name)}" loading="lazy">
       <div class="idea-b"><b>${esc(i.name)}</b>${i.local ? `<span class="l">${esc(i.local)}</span>` : ""}
-        <p>${esc(i.text)}</p><span class="near">${ic("pin")}${esc(i.near)}</span></div>
+        <p>${esc(i.text)}</p>${i.book ? `<span class="near bk">${ic("cal")}${esc(i.book)}</span>` : ""}<span class="near">${ic("pin")}${esc(i.near)}</span></div>
     </div>`;
 
   /* --------------------------------------------------------------- FLIGHTS */
@@ -479,7 +509,7 @@
     try { state = JSON.parse(localStorage.getItem(LS.checks) || "{}"); } catch (e) { state = {}; }
     $("#todos").innerHTML = T.checklist.map((g) => `
       <div class="todo-group"><h3>${esc(g.group)}</h3><ul class="todos">
-        ${g.items.map((it) => `<li class="todo"><input type="checkbox" id="t-${esc(it.id)}" data-id="${esc(it.id)}" ${state[it.id] ? "checked" : ""}><label for="t-${esc(it.id)}"><span class="box"></span><span class="t">${esc(it.text)}</span></label></li>`).join("")}
+        ${g.items.map((it) => `<li class="todo"><input type="checkbox" id="t-${esc(it.id)}" data-id="${esc(it.id)}" ${state[it.id] ? "checked" : ""}><label for="t-${esc(it.id)}"><span class="box"></span><span class="t">${it.book ? `<span class="tag book">${ic("cal")}book</span> ` : ""}${esc(it.text)}</span></label></li>`).join("")}
       </ul></div>`).join("");
     const update = () => {
       const all = $$("#todos input"), done = all.filter((i) => i.checked).length, pct = Math.round((done / all.length) * 100);
@@ -603,7 +633,7 @@
 
   function boot() {
     if (T.accent) document.body.style.setProperty("--accent", T.accent);
-    hero(); overview(); bookingInfo(); days(); dayNav(); flights(); hotels(); experiences(); know(); checklist(); contacts(); credits(); vault(); chrome();
+    hero(); overview(); bookingInfo(); toBookList(); days(); dayNav(); flights(); hotels(); experiences(); know(); checklist(); contacts(); credits(); vault(); chrome();
     try { mapInit(); } catch (e) { $("#map").innerHTML = `<div class="map-fallback">// map failed to load</div>`; }
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
