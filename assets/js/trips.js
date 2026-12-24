@@ -12,6 +12,7 @@ window.TRIPS = [
     end: "2027-01-16T17:55:00+05:30",
     nights: 7,
     status: "booked",
+    provider: { name: "MakeMyTrip", logo: "assets/img/brands/mmt-logo.svg" },
     accent: "#FF5D5D",
     cover: "trips/japan-2027/img/hero.jpg",
     tagline: "Temples, neon & bullet trains in the depths of winter."

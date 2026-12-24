@@ -32,7 +32,7 @@
     const st = state(t);
     return `
     <a class="trip-card win" href="trips/${esc(t.slug)}/" style="--c:${esc(t.accent || "#4ADE80")}">
-      <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><span class="file">trips/${esc(t.slug)}/</span><span class="meta"><span class="tag ${t.status === "booked" ? "booked" : "dim"}">${esc(t.status)}</span></span></div>
+      <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><span class="file">trips/${esc(t.slug)}/</span><span class="meta">${t.provider ? `<span class="mmt-logo" title="Booked on ${esc(t.provider.name)}"><img src="${esc(t.provider.logo)}" alt="${esc(t.provider.name)}"></span>` : `<span class="tag dim">${esc(t.status)}</span>`}</span></div>
       <div class="ph"><img src="${esc(t.cover)}" alt="${esc(t.title)}" loading="lazy"><span class="tag acc st" style="color:${esc(t.accent)}">${label[st]}</span>${t.glyph ? `<span class="gl">${esc(t.glyph)}</span>` : ""}</div>
       <div class="bd">
         <h3>${esc(t.title)}</h3>

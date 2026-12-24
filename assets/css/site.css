@@ -138,6 +138,28 @@ code, .mono { font-family: var(--mono); }
 .tag.acc { color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); }
 .tag.dim { color: var(--muted); }
 
+/* booking-provider badges (e.g. MakeMyTrip) */
+.mmt {
+  display: inline-flex; align-items: center; gap: 5px; height: 20px; padding: 0 8px 0 3px; margin-left: 6px;
+  border-radius: 999px; background: #fff; color: #27447C; font: 700 .66rem var(--mono); letter-spacing: .02em;
+  white-space: nowrap; vertical-align: 1px; box-shadow: 0 0 0 1px rgba(227,30,37,.4), 0 0 14px -4px rgba(227,30,37,.6);
+}
+.mmt img { width: 15px; height: 15px; border-radius: 4px; display: block; }
+.mmt-logo { display: inline-flex; align-items: center; height: 22px; padding: 0 9px; border-radius: 999px; background: #fff; box-shadow: 0 0 14px -4px rgba(227,30,37,.6); }
+.mmt-logo img { height: 13px; width: auto; display: block; }
+.win-bar .mmt, .legend-b .mmt { margin-left: 0; vertical-align: 0; }
+.pass-tags { display: inline-flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+.booking-banner { margin-bottom: 18px; }
+.bb { display: grid; grid-template-columns: auto 1fr; gap: 22px; align-items: center; padding: 20px 22px; }
+.bb-logo { background: #fff; border-radius: 12px; padding: 12px 16px; }
+.bb-logo img { height: 34px; width: auto; display: block; }
+.bb-title { font: 700 1.02rem var(--mono); color: #fff; }
+.bb-meta { font: .78rem var(--mono); color: var(--muted); margin: 4px 0 12px; }
+.legend-b { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 14px; font: .8rem var(--mono); color: var(--text-2); }
+.legend-b > span { display: inline-flex; align-items: center; gap: 8px; }
+.legend-b > span > :first-child { flex: none; }
+.legend-b .tag { display: inline-flex; flex-direction: row; }
+
 /* buttons */
 .btn {
   display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 10px; border: 1px solid var(--line);
@@ -527,6 +549,9 @@ footer details summary { cursor: pointer; font: 600 .8rem var(--mono); color: va
   .progress { position: relative; top: 0; }
 }
 @media (max-width: 760px) {
+  .bb { grid-template-columns: 1fr; gap: 14px; padding: 18px 16px; }
+  .bb-logo { justify-self: start; }
+  .bb-logo img { height: 26px; }
   :root { --nav-h: 96px; }
   section { padding: 60px 0; }
   .topbar .wrap { flex-wrap: wrap; height: auto; padding: 10px 0 8px; gap: 6px; }

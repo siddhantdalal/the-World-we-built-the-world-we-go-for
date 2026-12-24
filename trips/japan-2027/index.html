@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-<link rel="stylesheet" href="../../assets/css/site.css?v=20261224140300">
+<link rel="stylesheet" href="../../assets/css/site.css?v=20261224141259">
 </head>
 <body>
 
@@ -55,6 +55,7 @@
         <h2>overview<span class="ext">.md</span></h2>
         <p class="sec-lead">3 cities, 7 nights. Everything booked, every detail, one page.</p>
       </div>
+      <div class="win booking-banner reveal" id="booking-banner"></div>
       <div class="stats" id="stats"></div>
       <div class="win reveal" style="margin-bottom:34px">
         <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><span class="file">route.sh</span></div>
@@ -71,7 +72,8 @@
       <div class="sec-head">
         <div class="sec-path"><span class="n">02</span> ~/japan-2027/</div>
         <h2>itinerary<span class="ext">.log</span></h2>
-        <p class="sec-lead">day by day · <span class="c-green">booked</span> items are confirmed in the MakeMyTrip booking · <span class="c-violet">ideas</span> are optional</p>
+        <p class="sec-lead">day by day · look for the badge to see what is already booked</p>
+        <div class="legend-b" id="legend"></div>
       </div>
       <div class="days" id="days"></div>
     </div>
@@ -235,7 +237,7 @@
     <details>
       <summary>photo credits</summary>
       <ul class="credits" id="credits"></ul>
-      <p style="margin-top:10px">Photos from Wikimedia Commons under their free licences (hotel photos show the neighbourhood, not the hotel). Icons: Lucide (ISC). Map © OpenStreetMap contributors, © CARTO.</p>
+      <p style="margin-top:10px">Photos from Wikimedia Commons under their free licences (hotel photos show the neighbourhood, not the hotel). Icons: Lucide (ISC). MakeMyTrip logo via Wikimedia Commons; a trademark of MakeMyTrip, shown only to mark what is in our booking. Map © OpenStreetMap contributors, © CARTO.</p>
     </details>
   </div>
 </footer>
@@ -243,9 +245,9 @@
 <a class="btn primary fab" id="fab" href="#itinerary">● jump to today</a>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
-<script src="data.js?v=20261224140300" defer></script>
-<script src="credits.js?v=20261224140300" defer></script>
-<script src="vault.js?v=20261224140300" defer onerror="this.remove()"></script>
-<script src="../../assets/js/trip.js?v=20261224140300" defer></script>
+<script src="data.js?v=20261224141259" defer></script>
+<script src="credits.js?v=20261224141259" defer></script>
+<script src="vault.js?v=20261224141259" defer onerror="this.remove()"></script>
+<script src="../../assets/js/trip.js?v=20261224141259" defer></script>
 </body>
 </html>

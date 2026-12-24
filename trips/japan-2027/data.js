@@ -24,6 +24,12 @@ window.TRIP = {
   ],
   packageName: "7N/8D · Standard · The Best of Japan – Express Holiday",
   bookedVia: "MakeMyTrip",
+  provider: {                    // anything marked booked: true shows this provider's badge
+    name: "MakeMyTrip",
+    logo: "../../assets/img/brands/mmt-logo.svg",
+    icon: "../../assets/img/brands/mmt-icon.svg",
+    includes: ["3 flights", "3 hotels", "4 activities", "On-ground support", "ACKO travel insurance"]
+  },
   bookedOn: "Mon, 21 Dec 2026",
   travellers: ["Siddhant", "Samiksha"],
   departure: "2027-01-08T17:20:00+05:30",   // AI 356 leaves Mumbai

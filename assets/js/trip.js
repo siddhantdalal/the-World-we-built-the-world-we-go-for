@@ -40,6 +40,14 @@
   const ic = (n, cls = "") => `<svg class="ic ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n] || P.note}</svg>`;
   const winBar = (file, meta = "") => `<div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><span class="file">${esc(file)}</span><span class="meta">${meta}</span></div>`;
   const secret = (path) => `<span class="secret locked" data-k="${esc(path)}" role="button" tabindex="0" title="In the encrypted vault: unlock to view">${ic("lock")}locked</span>`;
+  const PV = T.provider;
+  /* small badge for single booked items, full-logo chip for whole cards */
+  const mmtBadge = (label = "booked") => PV
+    ? `<span class="mmt" title="Part of our ${esc(PV.name)} booking"><img src="${esc(PV.icon)}" alt="${esc(PV.name)}">${esc(label)}</span>`
+    : `<span class="tag booked">${ic("check")}${esc(label)}</span>`;
+  const logoChip = () => PV
+    ? `<span class="mmt-logo" title="Booked on ${esc(PV.name)}"><img src="${esc(PV.logo)}" alt="${esc(PV.name)}"></span>`
+    : `<span class="tag booked">booked</span>`;
   const KIND = { flight: "flight", train: "transit", hotel: "stay", ticket: "ticket", walk: "explore", food: "food", note: "note", alert: "todo" };
 
   /* ------------------------------------------------------------------ HERO */
@@ -103,6 +111,25 @@
       </a>`).join("");
   }
 
+  /* what's in the booking, and how to read the badges */
+  function bookingInfo() {
+    if (!PV) return;
+    $("#booking-banner").innerHTML = `
+      <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><span class="file">booking</span><span class="meta">${mmtBadge("confirmed")}</span></div>
+      <div class="bb">
+        <div class="bb-logo"><img src="${esc(PV.logo)}" alt="${esc(PV.name)}"></div>
+        <div>
+          <div class="bb-title">${esc(T.packageName)}</div>
+          <div class="bb-meta">booked on ${esc(PV.name)} · confirmed ${esc(T.bookedOn)} · booking id ${secret("booking.mmtId")}</div>
+          <div class="chips">${(PV.includes || []).map((i) => `<span class="chip">${ic("check")}${esc(i)}</span>`).join("")}</div>
+        </div>
+      </div>`;
+    $("#legend").innerHTML = `
+      <span>${mmtBadge()} part of our ${esc(PV.name)} booking</span>
+      <span><span class="tag idea">${ic("idea")}idea</span> optional, not booked</span>
+      <span><span class="tag dim">no badge</span> our own plan, not booked</span>`;
+  }
+
   /* ------------------------------------------------------------------ DAYS */
   function days() {
     const today = localDate();
@@ -111,7 +138,7 @@
       const evs = d.events.map((e) => `
         <li class="ev ${e.type === "alert" ? "alert" : ""}">
           <span class="ev-time">${esc(e.time)}</span>
-          <span class="ev-text"><span class="kind">[${KIND[e.type] || e.type}]</span>${esc(e.text)}${e.booked ? `<span class="tag booked">${ic("check")}booked</span>` : ""}</span>
+          <span class="ev-text"><span class="kind">[${KIND[e.type] || e.type}]</span>${esc(e.text)}${e.booked ? mmtBadge() : ""}</span>
         </li>`).join("");
       const ideas = (d.ideas || []).map((k) => T.ideas && T.ideas[k]).filter(Boolean);
       const booked = d.events.some((e) => e.booked);
@@ -125,7 +152,7 @@
           ${d.glyph ? `<div class="gl">${esc(d.glyph)}</div>` : ""}
         </div>
         <div class="win reveal">
-          ${winBar(`day-${pad(d.n)}.md`, booked ? `<span class="tag booked">has bookings</span>` : `<span class="tag idea">free day</span>`)}
+          ${winBar(`day-${pad(d.n)}.md`, booked ? mmtBadge("in booking") : `<span class="tag idea">free day · nothing booked</span>`)}
           <div class="day-img"><img src="${img(d.img)}" alt="" loading="lazy"></div>
           <div class="day-body">
             <h3>${esc(d.title)}</h3>
@@ -158,7 +185,7 @@
         <div class="pass-main">
           <div class="pass-top">
             <div class="airline">${logo(f)}<div>${esc(f.airline)}<br><small>${esc(f.no)} · ${esc(f.cls)}</small></div></div>
-            ${f.overnight ? `<span class="tag info">${ic("clock")}overnight</span>` : `<span class="tag dim">day ${f.day}</span>`}
+            <div class="pass-tags">${logoChip()}${f.overnight ? `<span class="tag info">${ic("clock")}overnight</span>` : `<span class="tag dim">day ${f.day}</span>`}</div>
           </div>
           <div class="legs">
             <div class="leg"><div class="code">${esc(f.from.code)}</div><div class="time">${esc(f.from.time)}</div><div class="where">${esc(f.from.date)}<br>${esc(f.from.city)} · ${esc(f.from.terminal)}</div></div>
@@ -181,7 +208,7 @@
     if (!T.hotels) return;
     $("#stay-list").innerHTML = T.hotels.map((h) => `
       <article class="win reveal" id="stay-${esc(h.id)}">
-        ${winBar(`stays/${h.id}.yml`, `<span class="tag acc">${h.nights} nights</span>`)}
+        ${winBar(`stays/${h.id}.yml`, `${logoChip()}<span class="tag acc">${h.nights} nights</span>`)}
         <div class="stay-grid">
           <div class="stay-img"><img src="${img(h.img)}" alt="${esc(h.city)} neighbourhood" loading="lazy"><span class="cap">${esc(h.city)} · neighbourhood</span></div>
           <div class="stay-b">
@@ -220,7 +247,7 @@
       const [dow, dd, mon] = x.date.replace(",", "").split(" ");
       return `
       <article class="exp win reveal" id="exp-${esc(x.id)}">
-        ${winBar(`experiences/${x.id}.md`, `<span class="tag booked">${ic("check")}booked</span>`)}
+        ${winBar(`experiences/${x.id}.md`, logoChip())}
         <div class="exp-grid">
           <div class="exp-img"><img src="${img(x.img)}" alt="${esc(x.name)}" loading="lazy">
             <div class="date-tag"><small>${esc(dow.toUpperCase())}</small><b>${esc(dd)}</b><small>${esc(mon.toUpperCase())}</small></div></div>
@@ -417,7 +444,7 @@
 
   function boot() {
     if (T.accent) document.body.style.setProperty("--accent", T.accent);
-    hero(); overview(); days(); flights(); hotels(); experiences(); know(); checklist(); contacts(); credits(); vault(); chrome();
+    hero(); overview(); bookingInfo(); days(); flights(); hotels(); experiences(); know(); checklist(); contacts(); credits(); vault(); chrome();
     try { mapInit(); } catch (e) { $("#map").innerHTML = `<div class="map-fallback">// map failed to load</div>`; }
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
